@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>襄阳市伴侣动物全周期管理服务平台 · 统一原型设计稿</title>
+<style>
+:root{
+  --bg-page:#F4E6C8; --bg-card:#FFFFFF; --bg-hover:#DCC9A3;
+  --accent-tertiary:#DCC9A3; --accent-secondary:#B99C6D; --accent-primary:#8A624A;
+  --text-tertiary:#8A624A; --text-secondary:#6F5F4A; --text-primary:#2D2A26;
+  --border:#E8D3AF; --border-strong:#DCC9A3;
+  --success:#7B9F76; --warning:#D4A574; --warning-ink:#8A5A2A;
+  --error:#D08068; --error-ink:#9A4531; --info:#99A1AA; --info-ink:#5D646D;
+  --shadow-base:#18140F; --nav-w:230px; --top-h:112px;
+  --font-cjk:'Sarasa Gothic SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --s-xs:4px;--s-sm:8px;--s-md:12px;--s-lg:16px;--s-xl:24px;--s-2xl:32px;--s-3xl:48px;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-pill:100px;
+  --sh-sm:0 1px 2px rgba(24,20,15,.04);
+  --sh-md:0 4px 12px rgba(24,20,15,.06);
+  --sh-lg:0 8px 24px rgba(24,20,15,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-cjk);background:var(--bg-page);color:var(--text-primary);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--accent-primary);text-decoration:none}
+.topbar{background:var(--bg-card);border-bottom:1px solid var(--border-strong);position:sticky;top:0;z-index:40;box-shadow:var(--sh-sm)}
+.topbar-row1{display:flex;align-items:center;gap:var(--s-lg);padding:10px 20px;border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:var(--accent-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;letter-spacing:-1px}
+.brand-t{font-size:16px;font-weight:700;letter-spacing:.2px}
+.brand-s{font-size:11px;color:var(--text-tertiary)}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo-flag{font-size:11px;background:var(--bg-page);border:1px solid var(--border);color:var(--text-secondary);padding:4px 10px;border-radius:var(--r-pill)}
+.rolebar{display:flex;align-items:center;gap:6px;padding:8px 20px;overflow-x:auto}
+.rolebar-label{font-size:11px;color:var(--text-tertiary);white-space:nowrap;margin-right:4px}
+.role-pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:6px 12px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;font-size:12px;font-weight:600;transition:.15s}
+.role-pill:hover{border-color:var(--accent-secondary);background:#FFFDF8}
+.role-pill.active{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.role-pill .ri{width:16px;height:16px;display:inline-flex;align-items:center;justify-content:center}
+.role-pill svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app{display:flex;min-height:calc(100vh - var(--top-h))}
+.sidebar{width:var(--nav-w);flex-shrink:0;background:var(--bg-page);border-right:1px solid var(--border-strong);position:sticky;top:var(--top-h);height:calc(100vh - var(--top-h));overflow-y:auto;padding:14px 10px 30px}
+.sidebar-head{padding:4px 10px 12px;border-bottom:1px solid var(--border);margin-bottom:10px}
+.sidebar-head .sh-title{font-weight:700;font-size:14px}
+.sidebar-head .sh-sub{font-size:11px;color:var(--text-tertiary);margin-top:2px}
+.level-switch{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.level-btn{font-size:11px;padding:3px 8px;border-radius:var(--r-pill);border:1px solid var(--border-strong);background:var(--bg-card);cursor:pointer;color:var(--text-secondary)}
+.level-btn.active{background:var(--accent-secondary);color:#fff;border-color:var(--accent-secondary)}
+.nav-group{margin-bottom:14px}
+.nav-group-label{font-size:11px;font-weight:700;color:var(--text-tertiary);padding:4px 10px;letter-spacing:.5px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--r-md);cursor:pointer;color:var(--text-secondary);font-size:13px;margin:2px 0;transition:.12s}
+.nav-item:hover{background:var(--bg-hover);color:var(--text-primary)}
+.nav-item.active{background:var(--accent-primary);color:#fff;font-weight:600}
+.nav-item svg{width:15px;height:15px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.main{flex:1;min-width:0;padding:20px 26px 60px;max-width:1600px}
+.main.h5-mode{display:flex;justify-content:center;align-items:flex-start;padding:24px}
+.h5-shell{width:420px;max-width:100%;background:var(--bg-page);border:8px solid #3B342E;border-radius:34px;box-shadow:var(--sh-lg);overflow:hidden}
+.h5-shell .h5-top{background:var(--accent-primary);color:#fff;padding:14px 18px 12px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.h5-shell .h5-body{padding:14px;max-height:calc(100vh - 190px);overflow-y:auto}
+.h5-shell .h5-nav{display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--border);padding:8px 4px}
+.h5-shell .h5-nav button{border:0;background:none;color:var(--text-tertiary);font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 6px}
+.h5-shell .h5-nav button.active{color:var(--accent-primary);font-weight:700}
+.crumb{font-size:12px;color:var(--text-tertiary);margin-bottom:6px}
+.page-head{display:flex;align-items:flex-start;gap:var(--s-lg);margin-bottom:18px;flex-wrap:wrap}
+.page-title{font-size:22px;font-weight:700;letter-spacing:.2px}
+.page-sub{font-size:12px;color:var(--text-secondary);margin-top:4px;max-width:900px}
+.page-head-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--accent-primary);background:var(--accent-primary);color:#fff;padding:7px 14px;border-radius:var(--r-md);cursor:pointer;font-size:12px;font-weight:600;transition:.15s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{background:#6F523E}
+.btn.sec{background:#fff;color:var(--accent-primary)}
+.btn.sec:hover{background:var(--bg-page)}
+.btn.ghost{border-color:var(--border-strong);background:transparent;color:var(--text-secondary)}
+.btn.ghost:hover{background:var(--bg-hover)}
+.btn.sm{padding:4px 9px;font-size:11px}
+.btn.warn{background:var(--warning);border-color:var(--warning);color:#4B3219}
+.btn.err{background:var(--error);border-color:var(--error)}
+.btn.done{background:var(--success);border-color:var(--success)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:13px 15px;box-shadow:var(--sh-sm)}
+.kpi-l{font-size:11px;color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-v{font-size:24px;font-weight:700;margin:3px 0;color:var(--text-primary);font-variant-numeric:tabular-nums}
+.kpi-s{font-size:11px;color:var(--text-secondary)}
+.kpi.acc .kpi-v{color:var(--accent-primary)}
+.kpi.ok .kpi-v{color:var(--success)}
+.kpi.warn .kpi-v{color:var(--warning-ink)}
+.kpi.err .kpi-v{color:var(--error-ink)}
+.panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-sm);margin-bottom:16px;overflow:hidden}
+.panel-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);background:#FFFDF8;flex-wrap:wrap}
+.panel-title{font-weight:700;font-size:14px}
+.panel-desc{font-size:11px;color:var(--text-tertiary)}
+.panel-head .ph-right{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.panel-body{padding:14px 16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:960px){.grid2,.grid3{grid-template-columns:1fr}}
+.filterbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.input,select.input,textarea.input{border:1px solid var(--border-strong);border-radius:var(--r-md);padding:7px 10px;background:#fff;font-size:12px;min-height:34px;outline:none}
+.input:focus{border-color:var(--accent-primary)}
+textarea.input{width:100%;min-height:64px;resize:vertical}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;background:#FBF4E6;color:var(--text-secondary);font-weight:700;padding:9px 10px;border-bottom:1px solid var(--border-strong);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:hover td{background:#FFFDF8}
+.badge{display:inline-block;padding:2px 9px;border-radius:var(--r-pill);font-size:11px;font-weight:600;white-space:nowrap;background:var(--accent-tertiary);color:var(--text-secondary)}
+.badge.ok{background:#E5EFE3;color:#3E6640}
+.badge.warn{background:#FAE9D2;color:var(--warning-ink)}
+.badge.err{background:#F8DFD8;color:var(--error-ink)}
+.badge.info{background:#E6EAEE;color:var(--info-ink)}
+.badge.brand{background:var(--accent-primary);color:#fff}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--text-secondary)}
+.link{color:var(--accent-primary);font-weight:600;cursor:pointer;border:0;background:none;padding:0;font-size:12px}
+.link:hover{text-decoration:underline}
+.stepper{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:4px 0 8px}
+.step{flex:1;min-width:118px;position:relative;padding:0 6px}
+.step-box{border:1px solid var(--border-strong);border-radius:var(--r-md);padding:9px 10px;background:#FFFDF8;cursor:pointer;transition:.15s;height:100%}
+.step-box:hover{border-color:var(--accent-primary);transform:translateY(-1px)}
+.step-no{font-size:10px;font-weight:700;color:var(--text-tertiary)}
+.step-name{font-size:12px;font-weight:700;margin:3px 0}
+.step-meta{font-size:10px;color:var(--text-secondary)}
+.step.done .step-box{background:#EFF5ED;border-color:#C6DCC3}
+.step.active .step-box{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.step.active .step-no,.step.active .step-meta{color:#F4E6C8}
+.step-arrow{display:flex;align-items:center;color:var(--accent-secondary);font-size:14px;padding:0 2px}
+.flowlane{border:1px solid var(--border);border-radius:var(--r-md);padding:12px;background:#FFFDF8;margin-bottom:10px}
+.flowlane h4{font-size:13px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.flowrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.fnode{border:1px solid var(--border-strong);background:#fff;border-radius:var(--r-md);padding:5px 10px;font-size:12px;cursor:pointer;transition:.15s}
+.fnode:hover{border-color:var(--accent-primary);background:var(--bg-page)}
+.fnode.key{background:var(--accent-primary);color:#fff;border-color:var(--accent-primary)}
+.farrow{color:var(--accent-secondary);font-size:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11px;font-weight:700;color:var(--text-secondary)}
+.field .hint{font-size:10px;color:var(--text-tertiary)}
+.form-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)}
+.note{background:#FFF8EA;border:1px solid var(--border-strong);border-left:3px solid var(--accent-secondary);border-radius:var(--r-md);padding:10px 12px;font-size:12px;color:var(--text-secondary)}
+.note b{color:var(--text-primary)}
+.note.danger{border-left-color:var(--error);background:#FDF0EC}
+.note.ok{border-left-color:var(--success);background:#EFF5ED}
+.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:var(--r-sm);background:var(--bg-page);border:1px solid var(--border);color:var(--text-tertiary);margin-right:4px}
+.tag.blue{background:#E6EAEE;border-color:#CBD3DA;color:var(--info-ink)}
+.tag.green{background:#E9F2E7;border-color:#C6DCC3;color:#3E6640}
+.tag.orange{background:#FAE9D2;border-color:#EBCFA8;color:var(--warning-ink)}
+.rolecard{border:1px solid var(--border);border-radius:var(--r-lg);background:#fff;padding:14px;cursor:pointer;box-shadow:var(--sh-sm);transition:.15s}
+.rolecard:hover{border-color:var(--accent-primary);transform:translateY(-2px);box-shadow:var(--sh-md)}
+.rolecard .rc-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.rolecard .rc-icon{width:32px;height:32px;border-radius:9px;background:var(--bg-page);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.rolecard .rc-icon svg{width:17px;height:17px;stroke:var(--accent-primary);fill:none;stroke-width:1.8}
+.rolecard h3{font-size:14px}
+.rolecard p{font-size:11px;color:var(--text-secondary)}
+.rolecard ul{margin:8px 0 0;padding-left:16px;font-size:11px;color:var(--text-secondary)}
+.layer{display:flex;align-items:stretch;gap:10px;margin-bottom:10px}
+.layer-label{width:110px;flex-shrink:0;background:var(--accent-primary);color:#fff;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;padding:10px;text-align:center}
+.layer-boxes{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.lbox{border:1px solid var(--border-strong);background:#fff;border-radius:var(--r-md);padding:8px 12px;font-size:12px;flex:1;min-width:130px}
+.lbox b{display:block;font-size:12px;margin-bottom:2px}
+.lbox span{font-size:10px;color:var(--text-tertiary)}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12px}
+.bar-row .bl{width:110px;flex-shrink:0;color:var(--text-secondary)}
+.bar-track{flex:1;height:12px;background:var(--bg-page);border-radius:var(--r-pill);overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;background:var(--accent-primary);border-radius:var(--r-pill)}
+.bar-row .bv{width:76px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--border);margin-bottom:14px;flex-wrap:wrap}
+.tab{border:0;background:none;padding:8px 14px;cursor:pointer;font-size:12px;color:var(--text-secondary);border-bottom:2px solid transparent;font-weight:600}
+.tab.active{color:var(--accent-primary);border-bottom-color:var(--accent-primary)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.overlay{position:fixed;inset:0;background:rgba(45,42,38,.42);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.open{display:flex}
+.modal{background:#fff;border:1px solid var(--border-strong);border-radius:var(--r-lg);width:720px;max-width:100%;max-height:88vh;display:flex;flex-direction:column;box-shadow:var(--sh-lg)}
+.modal.narrow{width:520px}
+.modal-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.modal-head h3{font-size:15px}
+.modal-head .x{margin-left:auto;border:0;background:none;cursor:pointer;font-size:20px;color:var(--text-tertiary);line-height:1}
+.modal-body{padding:16px 18px;overflow-y:auto}
+.modal-foot{padding:12px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.kv-item{border-bottom:1px dashed var(--border);padding-bottom:6px}
+.kv-item .k{font-size:11px;color:var(--text-tertiary)}
+.kv-item .v{font-size:13px;font-weight:600;margin-top:2px}
+.sig{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--accent-secondary);border-radius:var(--r-md);padding:6px 10px;font-size:11px;color:var(--accent-primary);background:#FFFDF8}
+.checklist{list-style:none}
+.checklist li{padding:8px 0;border-bottom:1px dashed var(--border);font-size:12px;display:flex;gap:8px;align-items:flex-start}
+.checklist li input{margin-top:3px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text-primary);color:#fff;padding:10px 18px;border-radius:var(--r-pill);font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:120;box-shadow:var(--sh-lg)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.footer-note{text-align:center;font-size:11px;color:var(--text-tertiary);padding:18px 0 4px}
+.h5-card{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:12px;margin-bottom:10px;box-shadow:var(--sh-sm)}
+.h5-card h4{font-size:13px;margin-bottom:4px}
+.h5-mini{font-size:11px;color:var(--text-secondary)}
+.h5-title{font-size:16px;font-weight:700;margin:2px 0 10px}
+.progress{height:7px;background:var(--bg-page);border-radius:var(--r-pill);overflow:hidden;margin:8px 0;border:1px solid var(--border)}
+.progress i{display:block;height:100%;background:var(--accent-primary)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const ICONS={
+ home:'<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-7h6v7"/>',
+ shield:'<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+ dog:'<circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><path d="M5 12c0-2 3-3 7-3s7 1 7 3v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M9 15h.01M15 15h.01"/>',
+ building:'<path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/>',
+ hospital:'<path d="M4 21V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v15"/><path d="M12 8v8M8 12h8M4 21h16"/>',
+ truck:'<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+ box:'<path d="M3 7 12 3l9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+ file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>',
+ alert:'<path d="M12 3 2 20h20z"/><path d="M12 9v5M12 17h.01"/>',
+ check:'<path d="M4 12.5 9 17.5 20 6.5"/>',
+ grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+ heart:'<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+};
+function ic(n){return '<svg viewBox="0 0 24 24">'+(ICONS[n]||ICONS.grid)+'</svg>'}
+const ROLES=[
+ {id:'overview',name:'平台总览',short:'总览',icon:'grid',levels:[],groups:[
+   {label:'方案与评审',items:[
+     {id:'overview-home',label:'一张网总览',icon:'grid'},
+     {id:'overview-baseline',label:'已确认需求基线（5项）',icon:'check'},
+     {id:'overview-flow',label:'三业务全流程贯通',icon:'truck'},
+     {id:'overview-architecture',label:'架构与开发模式建议',icon:'building'},
+     {id:'overview-plan',label:'阶段计划与待确认清单',icon:'file'},
+     {id:'overview-ledger',label:'全市统一台账与公示口径',icon:'chart'}
+   ]}
+ ]},
+ {id:'agri',name:'农业农村局（市/区）',short:'农业农村局',icon:'shield',levels:['市级','区级'],groups:[
+   {label:'监管总览',items:[{id:'agri-dashboard',label:'监管驾驶舱',icon:'chart'}]},
+   {label:'TNR 与防疫监管',items:[
+     {id:'agri-tnr',label:'TNR全过程监管',icon:'truck'},
+     {id:'agri-immunity',label:'免疫点发证与备案监管',icon:'check'},
+     {id:'agri-disease',label:'疫病监测与样本',icon:'alert'}
+   ]},
+   {label:'机构与人员资质',items:[
+     {id:'agri-org',label:'机构资质审核',icon:'building'},
+     {id:'agri-vet',label:'执业兽医资格',icon:'user'},
+     {id:'agri-hospital',label:'医院诊疗与处方抽查',icon:'file'}
+   ]},
+   {label:'物资与公示',items:[
+     {id:'agri-material',label:'物资全链路监管',icon:'box'},
+     {id:'agri-shelter',label:'收容所业务监管',icon:'home'},
+     {id:'agri-report',label:'统计报表与公示',icon:'chart'}
+   ]}
+ ]},
+ {id:'police',name:'公安局（市/分局/派出所）',short:'公安',icon:'shield',levels:['市公安局','区县分局','派出所'],groups:[
+   {label:'三级工作台',items:[{id:'police-dashboard',label:'三级协同总览',icon:'chart'}]},
+   {label:'犬证核发链路',items:[
+     {id:'police-station',label:'派出所一级核查',icon:'check'},
+     {id:'police-branch',label:'分局审核发证',icon:'file'},
+     {id:'police-city',label:'市局规则与考核',icon:'building'}
+   ]},
+   {label:'执法与协同',items:[
+     {id:'police-scan',label:'芯片/犬牌扫码核查',icon:'search'},
+     {id:'police-score',label:'违规处理与积分制',icon:'alert'},
+     {id:'police-lost',label:'走失与认领协同',icon:'heart'}
+   ]}
+ ]},
+ {id:'shelter',name:'收容中心（全市唯一）',short:'收容中心',icon:'home',levels:['市级收容中心'],groups:[
+   {label:'收容业务',items:[
+     {id:'shelter-dashboard',label:'收容中心看板',icon:'chart'},
+     {id:'shelter-intake',label:'进站登记与建档',icon:'file'},
+     {id:'shelter-care',label:'在库喂养与养护',icon:'heart'},
+     {id:'shelter-medical',label:'绝育/免疫/诊疗',icon:'hospital'},
+     {id:'shelter-out',label:'出库处置',icon:'truck'}
+   ]},
+   {label:'台账与物资',items:[
+     {id:'shelter-ledger',label:'数量变化台账',icon:'grid'},
+     {id:'shelter-cost',label:'食品/药品/人工开销台账',icon:'file'},
+     {id:'shelter-material',label:'物资库与下发',icon:'box'},
+     {id:'shelter-adoption',label:'领养审核与回访',icon:'user'}
+   ]}
+ ]},
+ {id:'capture',name:'TNR捕捉点 / 物业交接',short:'TNR捕捉点',icon:'truck',levels:['捕捉点','物业协同'],groups:[
+   {label:'现场作业',items:[
+     {id:'capture-dashboard',label:'捕捉作业看板',icon:'chart'},
+     {id:'capture-register',label:'捕捉登记+物业签名',icon:'file'},
+     {id:'capture-owner',label:'现场找到原主人',icon:'user'}
+   ]},
+   {label:'转运与放归',items:[
+     {id:'capture-transfer',label:'转运至指定医院',icon:'truck'},
+     {id:'capture-recycle',label:'回收出院动物',icon:'box'},
+     {id:'capture-release',label:'原小区放归+物业签名',icon:'home'},
+     {id:'capture-ledger',label:'捕捉/放归台账',icon:'grid'}
+   ]}
+ ]},
+ {id:'hospital',name:'宠物医院',short:'宠物医院',icon:'hospital',levels:['合作医院','免疫点'],groups:[
+   {label:'资质与工作台',items:[
+     {id:'hospital-dashboard',label:'医院工作台',icon:'chart'},
+     {id:'hospital-qual',label:'机构信息与医师资格',icon:'user'}
+   ]},
+   {label:'接诊与诊疗',items:[
+     {id:'hospital-tnr',label:'接收TNR转运动物',icon:'truck'},
+     {id:'hospital-archive',label:'动物建档（分业务）',icon:'file'},
+     {id:'hospital-diagnose',label:'检测 / 病历 / 诊断',icon:'search'},
+     {id:'hospital-rx',label:'处方与诊疗单',icon:'hospital'},
+     {id:'hospital-chip',label:'芯片植入与绑定',icon:'lock'},
+     {id:'hospital-immunity',label:'免疫接种与免疫证申请',icon:'check'},
+     {id:'hospital-discharge',label:'出院分流',icon:'truck'}
+   ]},
+   {label:'物资分库',items:[
+     {id:'hospital-stock',label:'三库分账与库存扣减',icon:'box'},
+     {id:'hospital-ledger',label:'诊疗单与物资台账',icon:'grid'}
+   ]}
+ ]},
+ {id:'owner',name:'宠物主 H5',short:'宠物主H5',icon:'heart',h5:true,levels:[],groups:[
+   {label:'市民养宠',items:[
+     {id:'owner-home',label:'首页',icon:'home'},
+     {id:'owner-declare',label:'宠物申报',icon:'file'},
+     {id:'owner-pets',label:'我的宠物档案',icon:'heart'},
+     {id:'owner-exam',label:'法规学习答题',icon:'check'},
+     {id:'owner-license',label:'申请犬证',icon:'shield'},
+     {id:'owner-annual',label:'犬证年度复核',icon:'grid'},
+     {id:'owner-lost',label:'发布丢失/招领',icon:'alert'}
+   ]},
+   {label:'领养服务',items:[
+     {id:'owner-hall',label:'领养大厅',icon:'heart'},
+     {id:'owner-adoption',label:'我的领养与打卡',icon:'user'}
+   ]}
+ ]},
+ {id:'city',name:'城管 / 公众协同',short:'城管公众',icon:'search',levels:['城管','社区/物业','公众'],groups:[
+   {label:'核查与协同',items:[
+     {id:'city-dashboard',label:'城管核查工作台',icon:'chart'},
+     {id:'city-scan',label:'芯片/犬牌扫码查询',icon:'search'},
+     {id:'city-report',label:'违规随手拍与举报',icon:'alert'},
+     {id:'city-lost',label:'走失寻找与比对',icon:'heart'},
+     {id:'city-community',label:'社区/物业查询服务',icon:'building'}
+   ]}
+ ]}
+];
+const PAGE_MAP={};
+ROLES.forEach(r=>r.groups.forEach(g=>g.items.forEach(i=>PAGE_MAP[i.id]={...i,role:r.id,group:g.label})));
+
+/* ---------- 通用组件 ---------- */
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function badge(s){
+  const t=String(s||'');
+  let c='';
+  if(/已完成|已通过|已放归|已发证|已签收|正常|合格|已领养|在册|有效/.test(t))c='ok';
+  else if(/待|在途|在库|处理中|审核中|待领养|进行中/.test(t))c='warn';
+  else if(/驳回|异常|超期|黑名单|死亡|无害化|冻结|作废|禁养/.test(t))c='err';
+  else if(/公示|已上架|已下发/.test(t))c='info';
+  return '<span class="badge '+c+'">'+esc(t)+'</span>';
+}
+function kpi(arr){return '<div class="kpi-grid">'+arr.map(x=>'<div class="kpi '+(x[3]||'')+'"><div class="kpi-l">'+esc(x[0])+'</div><div class="kpi-v">'+esc(x[1])+'</div><div class="kpi-s">'+esc(x[2]||'示例数据')+'</div></div>').join('')+'</div>'}
+function panel(title,body,opt={}){
+  return '<div class="panel"><div class="panel-head"><span class="panel-title">'+esc(title)+'</span>'+(opt.desc?'<span class="panel-desc">'+esc(opt.desc)+'</span>':'')+(opt.right?'<div class="ph-right">'+opt.right+'</div>':'')+'</div><div class="panel-body">'+body+'</div></div>';
+}
+function table(cols,rows,opt={}){
+  const head=cols.map(c=>'<th>'+esc(c)+'</th>').join('');
+  const body=rows.map((r,ri)=>'<tr>'+r.map((cell,ci)=>{
+    const v=Array.isArray(cell)?cell[0]:cell;
+    if(Array.isArray(cell)&&cell[1]==='badge')return '<td>'+badge(v)+'</td>';
+    if(Array.isArray(cell)&&cell[1]==='link')return '<td><button class="link" data-detail="'+esc(opt.detailTitle||'单据详情')+'" data-ri="'+ri+'">'+esc(v)+'</button></td>';
+    return '<td>'+esc(v)+'</td>';
+  }).join('')+'</tr>').join('');
+  return '<div class="tbl-wrap"><table><thead><tr>'+head+'</tr></thead><tbody>'+(body||'<tr><td colspan="'+cols.length+'" style="text-align:center;color:var(--text-tertiary);padding:24px">暂无示例数据</td></tr>')+'</tbody></table></div>';
+}
+function filters(arr){return '<div class="filterbar">'+arr.map(f=>f.tag==='btn'?'<button class="btn '+(f.cls||'sec')+' sm" '+(f.attr||'')+'>'+esc(f.label)+'</button>':'<span class="mono">'+esc(f.label)+'</span><input class="input" placeholder="'+esc(f.ph||'')+'" style="'+(f.w?'width:'+f.w:'')+'">').join('')+'</div>'}
+function stepper(steps,active){return '<div class="stepper">'+steps.map((s,i)=>'<div class="step '+(i<active?'done':i===active?'active':'')+'"><div class="step-box" '+(s.goto?'data-goto="'+s.goto+'"':'')+'><div class="step-no">STEP '+(i+1)+'</div><div class="step-name">'+esc(s.n)+'</div><div class="step-meta">'+esc(s.m||'')+'</div></div></div>'+(i<steps.length-1?'<div class="step-arrow">→</div>':'')).join('')+'</div>'}
+function formGrid(fields,foot){
+  return '<div class="form-grid">'+fields.map(f=>'<div class="field '+(f.full?'full':'')+'"><label>'+esc(f.label)+(f.req?' <span style="color:var(--error)">*</span>':'')+'</label>'+(f.type==='textarea'?'<textarea class="input" placeholder="'+esc(f.ph||'')+'"></textarea>':f.type==='select'?'<select class="input">'+(f.opts||[]).map(o=>'<option>'+esc(o)+'</option>').join('')+'</select>':'<input class="input" placeholder="'+esc(f.ph||'')+'">')+(f.hint?'<span class="hint">'+esc(f.hint)+'</span>':'')+'</div>').join('')+'</div>'+(foot===false?'':'<div class="form-foot"><button class="btn sec" data-toast="已重置表单（原型演示）">重置</button><button class="btn" data-toast="已提交「'+esc(foot||'表单')+'」（原型演示，不写入数据）">提交并生成台账</button></div>');
+}
+function sigLine(who){return '<span class="sig">✎ '+esc(who)+' 电子签名（演示占位）</span>'}
+function note(t,cls){return '<div class="note '+(cls||'')+'">'+t+'</div>'}
+function barChart(rows){return rows.map(r=>'<div class="bar-row"><span class="bl">'+esc(r[0])+'</span><div class="bar-track"><div class="bar-fill" style="width:'+r[2]+'%"></div></div><span class="bv">'+esc(r[1])+'</span></div>').join('')}
+const DEMO=[
+ ['捕捉登记','capture-register','物业+捕捉点双签、定位、拍照、生成唯一编号'],
+ ['转运至医院','capture-transfer','一批拆分多院，医院签收/驳回'],
+ ['医院签收与隔离','hospital-tnr','24h隔离观察、人兽共患病检测'],
+ ['建档与检测','hospital-archive','区分 TNR / 宠主业务，一宠一档'],
+ ['诊疗与分库扣减','hospital-rx','处方、病历、自采库/TNR库分别扣减'],
+ ['芯片植入与免疫','hospital-chip','芯片唯一绑定，免疫证申请'],
+ ['出院分流','hospital-discharge','放归 / 领养上架 / 无害化单'],
+ ['回收与原小区放归','capture-release','物业核对数量特征并交接签名'],
+ ['领养大厅与审核','owner-hall','TNR/收容上架，线下审核打卡'],
+ ['免疫证与犬证','police-station','免疫点即时发证→派出所核查→分局发证']
+];
+
+/* ---------- 页面定义（分段注入） ---------- */
+const PAGES={};
+/* ============ 已确认需求基线（2026-12-24 锁定） ============ */
+PAGES['overview-baseline']=()=>`
+${note('以下 5 项已由业务方确认锁定，<b>已同步写入本原型全部相关页面</b>，作为 P1 主数据建模与开发口径；后续变更需走需求变更记录。','ok')}
+${panel('5 项已确认口径与原型影响对照',table(['#','已确认事项','确认结论','对流程 / 原型 / 数据模型的影响'],[
+ ['1','财务边界',['已确认','badge ok'],'全程无收费、支付、开票、财务收支；仅保留业务量与食品/药品/诊疗/人工/运输/无害化<b>成本消耗台账</b>。所有页面移除收入类字段。'],
+ ['2','农业市/区审核分工',['已确认','badge ok'],'收容所全市仅 1 家（市级直属）；<b>免疫点（免疫同时发放免疫证）与 TNR 合作医院由市级审核批复创建</b>，区级只做日常巡查管理；取消免疫证事前逐件审批，改为免疫点即时发证 + 自动备案 + 区级抽查。'],
+ ['3','公安两级与地址路由',['已确认','badge ok'],'派出所核查 → 分局发证为刚性两级；宠主建档时<b>选择街道，街道与派出所一一完整对应</b>，无跨街道路由歧义；禁养犬目录与积分规则由市级统一维护。'],
+ ['4','医院三库与特殊药品',['已确认','badge ok'],'自采库 / TNR政府调拨库 / 常规业务库三库分账禁混扣<b>保持不变</b>；麻醉剂<b>不要求双人双签</b>；<b>取消纸质免疫证拍照上传</b>，全流程电子免疫证。'],
+ ['5','公示口径',['已确认','badge ok'],'<b>年度公示</b>，以<b>全量导出 Excel</b> 为主（业务量 + 成本消耗台账）；不建设独立在线公示大屏；导出时宠主身份证/手机号按脱敏规则处理。']
+]))}
+<div class="grid2">
+${panel('流程变更前后对比（重点）',table(['环节','变更前的原型','锁定后的口径'],[
+ ['免疫证发放','医院提交 → 农业局逐件审核发证','免疫点接种同时<b>直接发放电子免疫证</b>，系统自动备案并同步公安；市级管资质创建、区级日常巡查'],
+ ['纸质免疫证','拍照上传附件','取消上传，纯电子证照'],
+ ['麻醉剂','曾列为待确认是否双人双签','无需双人双签，按执业兽医处方与常规库存台账管理'],
+ ['收容机构','市级中心 + 区县收容点','<b>全市唯一市级收容中心</b>，区县部门为送交单位'],
+ ['公示','月度/季度多周期公示页','<b>年度公示 + 全量 Excel 导出</b>']
+]))}
+${panel('街道 → 派出所映射（P1 基础字典）',`
+${table(['区县','街道（示例）','对应派出所（唯一）','说明'],[
+ ['示例区A','示例街道A','示例街道A派出所','宠主地址选择街道后自动带出'],
+ ['示例区A','示例街道B','示例街道B派出所','不支持跨街道手工改派'],
+ ['示例区B','示例街道C','示例街道C派出所','派出所一级核查，分局发证']
+])} ${note('创建宠物主档案时：<b>区县 → 街道 → 派出所</b> 三级联动且街道与派出所为完整一一对应，作为犬证申请自动分派依据。')}`)}
+</div>
+${panel('剩余待部门确认的 7 项',`<button class="btn sec sm" data-action="questions">打开完整待确认清单 →</button>
+<div style="margin-top:10px">${table(['#','待确认主题','建议牵头'],[
+ ['6','禁养犬目录具体名单、积分扣分分值与强制收容/重考时限的法规依据','公安市局'],
+ ['7','区县城管/公安/农业送交收容中心是否需要按送交单位单独统计与回执','城管+公安+农业'],
+ ['8','TNR 捕捉点是否沿用「无物业独立账号、物业信息内嵌捕捉登记」定稿','农业+收容中心'],
+ ['9','宠主线上申报与医院建档互认规则、电子免疫证照格式','农业+医院'],
+ ['10','芯片扫码对公众开放字段与个人信息脱敏范围（年度导出脱敏口径）','公安+农业+保密'],
+ ['11','警务通、犬牌二维码、无害化处理中心是否需要接口对接','信息中心'],
+ ['12','政务云环境、等保要求、电子签名合规、微信小程序主体归属','信息中心']
+])}`)}`;
+
+/* ============ PART 1：平台总览 + 农业农村局端 ============ */
+PAGES['overview-home']=()=>`
+${panel('一张网定位',`
+<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+<div style="flex:1;min-width:280px">
+<div style="font-size:20px;font-weight:700;margin-bottom:8px">以「一宠一档 · 一宠一芯片 · 一本台账」贯通全市伴侣动物管理</div>
+<div style="font-size:13px;color:var(--text-secondary)">把市级 TNR、公安犬证、流浪犬猫收容三套业务从「各记各的账」整合为同一主数据底座；农业、公安、城管、收容中心、宠物医院、物业、宠物主在同一平台协同，业务可追溯、物资可核查、台账可公示。</div>
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><span class="tag green">不做财务收支</span><span class="tag blue">三库分账不混用</span><span class="tag orange">市/区/所三级权限</span><span class="tag">电子签名+照片+定位留痕</span></div>
+</div>
+<div style="width:260px;flex-shrink:0">${kpi([['业务域','3 条'],['业务端','8 类'],['角色层级','市/区/所'],['财务模块','0 个','已明确排除']])}</div>
+</div>`)}
+${panel('点击任一业务端进入细化原型',`
+<div class="grid3">${[
+ ['agri','农业农村局（市/区）','市级审批创建免疫点与TNR合作医院、区级日常巡查、免疫发证备案监管、资质与处方抽查、年度导出','shield'],
+ ['police','公安局（市/分局/派出所）','派出所一级核查、分局审核发证、市局管理、芯片扫码、积分与处罚、走失协同','shield'],
+ ['shelter','收容中心','进站建档、喂养/治疗/绝育/免疫、数量变化台账、食品药品诊疗人工开销台账、领养审核','home'],
+ ['capture','TNR捕捉点 / 物业交接','捕捉登记、物业电子签名、转运指定医院、回收出院动物、原小区放归双签','truck'],
+ ['hospital','宠物医院','TNR接诊与正常门诊分流、检测/病历/处方/诊疗单、三库物资分账扣减、芯片免疫','hospital'],
+ ['owner','宠物主 H5','申报、免疫诊疗记录、法规答题、犬证申请与年审、丢失发布、领养大厅、回访打卡','heart'],
+ ['city','城管 / 公众协同','芯片犬牌扫码核查、违规随手拍举报、走失寻找、社区物业查询服务','search']
+].map(r=>`<div class="rolecard" data-role="${r[0]}"><div class="rc-top"><div class="rc-icon">${ic(r[3])}</div><h3>${r[1]}</h3></div><p>${r[2]}</p><div style="margin-top:8px"><span class="link">进入此端 →</span></div></div>`).join('')}</div>`,{desc:'所有页面均示例数据，支持点击跳转与表单交互'})}
+<div class="grid2">
+${panel('三条业务闭环如何汇合',`
+<div class="flowlane"><h4>① TNR 闭环 <span class="tag orange">农业防疫监管</span></h4><div class="flowrow"><span class="fnode" data-goto="capture-register">捕捉登记+物业签名</span><span class="farrow">→</span><span class="fnode" data-goto="capture-transfer">转运指定医院</span><span class="farrow">→</span><span class="fnode" data-goto="hospital-rx">诊疗/绝育/芯片</span><span class="farrow">→</span><span class="fnode" data-goto="hospital-discharge">出院分流</span><span class="farrow">→</span><span class="fnode" data-goto="capture-release">原小区放归+物业签名</span></div></div>
+<div class="flowlane"><h4>② 养犬办证闭环 <span class="tag blue">农业+公安联动</span></h4><div class="flowrow"><span class="fnode" data-goto="owner-declare">宠主申报</span><span class="farrow">→</span><span class="fnode" data-goto="hospital-immunity">医院免疫+芯片</span><span class="farrow">→</span><span class="fnode" data-goto="agri-immunity">农业审核免疫证</span><span class="farrow">→</span><span class="fnode" data-goto="owner-exam">法规答题</span><span class="farrow">→</span><span class="fnode" data-goto="police-station">派出所核查</span><span class="farrow">→</span><span class="fnode" data-goto="police-branch">分局发证</span></div></div>
+<div class="flowlane" style="margin-bottom:0"><h4>③ 收容闭环 <span class="tag green">城管/公安/农业送交</span></h4><div class="flowrow"><span class="fnode" data-goto="shelter-intake">进站建档</span><span class="farrow">→</span><span class="fnode" data-goto="shelter-care">喂养/养护</span><span class="farrow">→</span><span class="fnode" data-goto="shelter-medical">治疗/绝育/免疫</span><span class="farrow">→</span><span class="fnode" data-goto="shelter-out">认领/领养/放归/无害化</span></div></div>`)}
+${panel('统一主数据与关键设计原则',`
+<ul style="padding-left:18px;font-size:12px;line-height:2">
+<li><b>唯一动物主档</b>：TNR 捕捉、收容进站、宠主申报统一生成全局唯一档案号，挂同一芯片号；用「来源/业务类型」区分，不建三套宠物表。</li>
+<li><b>芯片永久唯一</b>：一芯一宠，植入后绑定不可复用；扫码即可查免疫、犬证、违规、走失、TNR/收容来源。</li>
+<li><b>物资三库隔离</b>：医院自采库 / 政府调拨 TNR 库 / 常规业务库分账分批次，禁止跨库扣减与混用。</li>
+<li><b>组织与数据权限</b>：行政区划树 × 机构树 × 角色，市看全市、区看本区、派出所看本街道。</li>
+<li><b>全程留痕</b>：单据编号、照片、定位、电子签名（物业/宠主/兽医/交接人）、操作日志一体化。</li>
+<li><b>台账可公示</b>：业务量与成本消耗自动汇算，导出给基金会/财政；<b>不含任何收费与财务收支</b>。</li>
+</ul>
+<div style="margin-top:8px">${note('建议先看 <button class="link" data-goto="overview-flow">三业务全流程贯通</button>，再看 <button class="link" data-goto="overview-plan">阶段计划与待确认清单</button>。')}</div>`)}
+</div>`;
+
+PAGES['overview-flow']=()=>`
+${note('以下为<b>跨部门全流程贯通视图</b>：每个节点可点击进入对应业务端页面；灰色标签表示待部门确认的细节规则。')}
+${panel('流程一：TNR 捕捉 → 转运 → 诊疗 → 回收 → 原小区放归（含物业双签）',stepper([
+ {n:'捕捉登记',m:'物业交接签名',goto:'capture-register'},
+ {n:'转运下发',m:'指定医院/签收',goto:'capture-transfer'},
+ {n:'入院隔离',m:'24h+传染病检测',goto:'hospital-tnr'},
+ {n:'建档检测',m:'一宠一档',goto:'hospital-archive'},
+ {n:'处方诊疗',m:'分库扣库存',goto:'hospital-rx'},
+ {n:'芯片免疫',m:'唯一号绑定',goto:'hospital-chip'},
+ {n:'出院分流',m:'放归/领养/无害化',goto:'hospital-discharge'},
+ {n:'回收放归',m:'原小区物业签名',goto:'capture-release'}
+],-1))}
+${panel('流程二：宠主申报 → 免疫 → 农业发证 → 答题 → 公安核查发证 → 年审',stepper([
+ {n:'宠物申报',m:'身份+住址+照片',goto:'owner-declare'},
+ {n:'医院建档',m:'免疫+芯片',goto:'hospital-archive'},
+ {n:'免疫点发证',m:'即时发证+备案同步',goto:'agri-immunity'},
+ {n:'法规答题',m:'合格取资格',goto:'owner-exam'},
+ {n:'派出所核查',m:'按住所街道',goto:'police-station'},
+ {n:'分局发证',m:'犬证+犬牌码',goto:'police-branch'},
+ {n:'年审复核',m:'续免提醒',goto:'owner-annual'}
+],-1))}
+${panel('流程三：部门送交 → 收容中心 → 养护诊疗 → 出库处置 → 台账公示',stepper([
+ {n:'送交/进站',m:'城管/公安/农业',goto:'shelter-intake'},
+ {n:'在库养护',m:'喂养/消杀/巡检',goto:'shelter-care'},
+ {n:'绝育免疫',m:'站内或转医',goto:'shelter-medical'},
+ {n:'出库处置',m:'认领/领养/放归/死亡',goto:'shelter-out'},
+ {n:'数量台账',m:'日结月结',goto:'shelter-ledger'},
+ {n:'成本台账',m:'食药诊人工',goto:'shelter-cost'},
+ {n:'年度公示导出',m:'全量Excel',goto:'agri-report'}
+],-1))}
+<div class="grid2">
+${panel('交叉点与数据一致性规则',`
+${table(['交叉点','触发场景','一致性约束'],[
+ ['芯片号','TNR植入 / 医院免疫 / 收容进站','全局唯一不可复用，绑定后任何端扫码看到同一档案'],
+ ['领养大厅','TNR适养动物 / 收容站上架动物','同一上架池，标明来源（TNR/收容）；领养后自动生成免疫与办证待办'],
+ ['物资调拨','农业局下发TNR物资 / 医院自采','医院三库独立，处方扣减必须指定库位与批次'],
+ ['无害化处理','TNR死亡 / 收容死亡 / 医院安乐死','统一「无害化处理单」，尸体交接双签，动物状态同步终止'],
+ ['办证前置','犬证申请','必须存在有效免疫证 + 答题合格 + 非禁养犬，否则系统拦截']
+])}`)}
+${panel('关键状态机（建议 P1 锁定）',`
+${table(['对象','状态流转'],[
+ ['动物主档','在途 / 在库 → 诊疗中 → 待出院 → 已放归 · 已领养 · 已认领 · 已无害化 · 已注销'],
+ ['TNR 单','捕捉登记 → 待转运 → 已签收 → 诊疗中 → 待回收 → 待放归/待上架/待处置 → 已闭环'],
+ ['免疫证','医院接种 → 免疫点即时发放电子免疫证（自动备案同步公安）→ 到期提醒续种'],
+ ['犬证','待答题 → 待派出所核查 → 待分局发证 → 有效 → 年审中 · 积分冻结 · 注销']
+])}`)}
+</div>`;
+
+PAGES['overview-architecture']=()=>`
+${panel('分层业务架构',`
+<div class="layer"><div class="layer-label">业务协同端</div><div class="layer-boxes">
+<div class="lbox"><b>农业农村局 PC（市/区）</b><span>监管·审核·资质·物资·公示</span></div>
+<div class="lbox"><b>公安 PC（市/分局/所）</b><span>核查·发证·执法·扫码</span></div>
+<div class="lbox"><b>收容/TNR 作业端</b><span>移动录入+PC后台</span></div>
+</div></div>
+<div class="layer"><div class="layer-label">机构作业端</div><div class="layer-boxes">
+<div class="lbox"><b>宠物医院工作台</b><span>建档·检测·处方·三库库存</span></div>
+<div class="lbox"><b>收容中心工作台</b><span>进销存·养护·成本台账</span></div>
+<div class="lbox"><b>城管/社区/物业协同</b><span>扫码·举报·交接签名</span></div>
+</div></div>
+<div class="layer"><div class="layer-label">市民服务端</div><div class="layer-boxes">
+<div class="lbox"><b>宠物主 / 领养人 H5·小程序</b><span>申报·答题·办证·年审·丢失·领养大厅·打卡</span></div>
+<div class="lbox"><b>公示阅读页</b><span>基金会/财政/公众台账公示</span></div>
+</div></div>
+<div class="layer"><div class="layer-label">业务能力层</div><div class="layer-boxes">
+<div class="lbox"><b>TNR 业务域</b><span>捕捉/转运/诊疗/放归</span></div>
+<div class="lbox"><b>收容业务域</b><span>进库/养护/出库/成本</span></div>
+<div class="lbox"><b>免疫办证域</b><span>免疫证/考试/犬证/年审</span></div>
+<div class="lbox"><b>物资与台账域</b><span>三库/批次/单据/公示</span></div>
+</div></div>
+<div class="layer" style="margin-bottom:0"><div class="layer-label">统一主数据底座</div><div class="layer-boxes">
+<div class="lbox"><b>动物主档 + 芯片</b><span>PetID / 唯一芯片号</span></div>
+<div class="lbox"><b>主体与组织</b><span>宠主/区划/机构/医师/账号RBAC</span></div>
+<div class="lbox"><b>物资主数据</b><span>药品/疫苗/芯片/批次/库位</span></div>
+<div class="lbox"><b>单据与审计</b><span>编号规则/签名/附件/日志</span></div>
+</div></div>`)}
+<div class="grid2">
+${panel('面向单人 Vibe Coding 的技术选型建议',`
+${table(['层次','建议','理由 / 放弃的方案'],[
+ ['后端','延续现有 TNR 的 Django 单体，按业务域拆 App','已有可运行 TNR 代码与数据模型，迁移成本最低；放弃微服务：单人运维与部署复杂度不划算'],
+ ['前端','服务端模板 + 轻量组件化 JS / 或 Vue3 单页，统一 Design System v1.0','沿用已定稿奶油米+焦糖棕 token，各端视觉不分化；不引入重型低代码平台'],
+ ['数据库','PostgreSQL（或现有 MySQL）+ Redis 缓存','事务保证库存扣减与芯片唯一性；单据号用序列+事务'],
+ ['文件与签名','本地/对象存储 + Canvas 电子签名图片','照片、物业/宠主/交接签名统一附件表；已取消纸质免疫证拍照上传'],
+ ['认证权限','统一账号 + RBAC + 数据范围（区县/机构/街道）','一套登录贯通各部门；派出所按住所街道自动路由'],
+ ['AI 辅助（可选）','截图单据OCR、疫病辅助统计、公示文案生成','不作为核心链路，后期运营阶段再接入']
+])}`)}
+${panel('数据权限矩阵（初稿，需部门确认）',`
+${table(['角色','可见数据范围','关键写权限'],[
+ ['农业农村局市级','全市全量','免疫点/TNR合作医院资质审核批复创建、全市唯一收容所管理、TNR物资调拨、年度公示导出'],
+ ['农业农村局区级','本区县','免疫点/TNR合作医院/收容所日常巡查、发证与处方抽查、异常上报（无创建/终审权）'],
+ ['公安市局','全市统计与管理','禁养目录、规则、考核；不直接发证'],
+ ['公安分局','本区犬证','犬证核发、驳回、注销'],
+ ['派出所','本街道/辖区','一级核查、违规登记'],
+ ['收容中心','本中心及辖区送交','进站、养护、出库、成本台账'],
+ ['宠物医院','本机构建档与诊疗','处方、库存扣减、免疫证申请'],
+ ['宠物主/公众','仅本人宠物；扫码脱敏查询','申报、答题、办证申请、丢失、打卡']
+])}`)}
+</div>
+${note('<b>工程纪律（单人 AI 开发）</b>：一个仓库 → 先定模型与状态机 Spec → 每次只让 AI 实现一个完整闭环 → 自动化测试锁定库存扣减/芯片唯一/权限隔离 → 再进入下一域。严禁先写「大而全设计文档」再一次性生成。')}`;
+
+PAGES['overview-plan']=()=>`
+${panel('建议的启动顺序：先边界 → 再原型共创 → 后主数据 → 分域迭代',`
+${table(['阶段','核心目标','关键产出','参与部门'],[
+ ['P0 启动与边界锁定','定开发模式、需求边界、术语与单据口径','本交互原型 + 差异清单 + 待确认问题闭环','农业/公安/城管/收容/医院代表'],
+ ['P1 主数据与权限底座','一宠一档一芯片、组织区划、账号权限、物资主数据、编号规则','可登录的底座；各部门数据隔离验证','农业+公安+信息中心'],
+ ['P2 TNR + 收容闭环迁移','迁移已有 TNR 系统，补齐收容中心进销存与成本台账','TNR 捕捉→放归闭环、收容闭环可演示','农业/收容中心/合作医院'],
+ ['P3 免疫与犬证联动','医院免疫+免疫点即时发证→H5答题→派出所核查→分局发证→年审','犬证全链路+扫码核查+走失举报','农业/公安/医院/市民试点'],
+ ['P4 年度公示与试点验收','年度全量 Excel 导出、试点区县上线','年度导出口径确认+试点运行报告','财政/民政/基金会/各部门'],
+ ['P5 平台化运营扩展','领养运营、积分执法联动、供应链、小程序正式发布','持续迭代','运营团队']
+])}`)}
+<div class="grid2">
+${panel('首轮必须锁定的 3 条边界',`
+<div class="note danger" style="margin-bottom:10px"><b>① 不做财务收支</b>：无收费、支付、开票、工资、结算；仅记录业务量与「食品/药品/诊疗/人工/运输」等<b>成本消耗台账</b>用于公示与补贴申报。</div>
+<div class="note" style="margin-bottom:10px"><b>② 不重造 TNR</b>：以现有 TNR 代码库和 Design System v1.0 为基线升级，保留「无物业独立账号、物业信息内嵌捕捉登记」定稿规则。</div>
+<div class="note ok"><b>③ 不一次性写完整设计文档</b>：用本原型组织部门评审，每轮把差异直接标在原型页面与待确认清单上，Spec 只写到当前阶段的字段与状态机。</div>`)}
+${panel('为什么建议「原型共创」优先于「完整设计文档」',`
+${table(['维度','原型共创（推荐）','先写完整设计文档'],[
+ ['部门参与','点击即可理解流程，现场指出遗漏','纯文字难以形成共识，评审效率低'],
+ ['需求变更','当场改原型、当场确认口径','文档反复改版、版本漂移'],
+ ['单人开发','原型页面直接映射菜单与状态机','大量文档维护占用 AI 开发时间'],
+ ['风险控制','尽早暴露跨部门职责冲突（如审核层级）','冲突在开发后期才爆发']
+])}`)}
+</div>
+${panel('需求澄清进度：5 项已确认 / 7 项待确认',`<button class="btn sec sm" data-goto="overview-baseline">查看已确认基线 →</button> <button class="btn ghost sm" data-action="questions">打开完整清单</button>
+<div style="margin-top:10px">${table(['#','主题','状态 / 结论','牵头部门'],[
+ ['1','全程无收支、仅成本消耗台账',['已确认','badge ok'],'全体'],
+ ['2','农业市/区分工：市级创建批复、区级巡查；收容所全市一家；免疫点即时发证',['已确认','badge ok'],'农业农村局'],
+ ['3','派出所核查→分局发证；街道→派出所一一对应',['已确认','badge ok'],'公安局'],
+ ['4','三库分账禁混扣；麻醉剂无双人双签；取消纸质免疫证拍照',['已确认','badge ok'],'农业+医院'],
+ ['5','年度公示、全量导出 Excel',['已确认','badge ok'],'收容+民政+财政'],
+ ['6','禁养犬目录具体名单、积分扣分标准与强制收容/重考时限',['待确认','badge warn'],'公安局+司法'],
+ ['7','送交收容中心是否按送交单位单独统计回执',['待确认','badge warn'],'城管+公安+农业'],
+ ['8','TNR 是否沿用「无物业独立账号、物业信息内嵌」定稿',['待确认','badge warn'],'农业+收容中心'],
+ ['9','宠主线上申报与医院建档互认规则、电子免疫证照格式',['待确认','badge warn'],'农业+医院'],
+ ['10','芯片扫码对公众开放字段与个人信息脱敏范围',['待确认','badge warn'],'公安+农业+保密'],
+ ['11','警务通、犬牌二维码、无害化处理中心接口需求',['待确认','badge warn'],'信息中心'],
+ ['12','政务云部署、等保、电子签名合规、小程序主体归属',['待确认','badge warn'],'信息中心']
+])}`)}`;
+
+PAGES['overview-ledger']=()=>`
+${panel('统一台账与公示口径',`
+<div class="tabs">${[['biz','业务量台账'],['mat','物资流向台账'],['cost','成本消耗台账'],['pub','公示报表']].map((t,i)=>'<button class="tab '+(i===0?'active':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')}</div>
+<div class="tab-pane active" data-pane="biz">${table(['台账名称','记录口径','统计维度','主要使用单位'],[
+ ['TNR捕捉台账','捕捉批次、数量、物业签名、定位照片','区县/小区/月份/捕捉点','农业、收容中心'],
+ ['转运交接台账','拆分医院、签收/驳回、交接双签','医院/批次/日期','收容中心、医院'],
+ ['诊疗与绝育台账','检查、绝育、处方、出院去向','医院/医师/业务类型','农业、医院'],
+ ['放归/领养/无害化台账','放归原小区物业签名、领养登记、无害化单','区县/小区/月份','农业、收容中心'],
+ ['免疫证台账','免疫点接种同时发放电子免疫证，自动备案同步公安、到期提醒','区县/免疫点/月份','农业、公安'],
+ ['犬证台账','派出所核查、分局发证、年审、注销、积分','区县/派出所/分局','公安'],
+ ['收容数量变化台账','期初+进库-出库=期末（日结/月结）','中心/区县/日期','收容中心、城管']
+])}</div>
+<div class="tab-pane" data-pane="mat">${table(['台账名称','记录口径','规则'],[
+ ['政府采购入库','农业/收容中心统一采购，批次、号段、供应商','物资主数据统一编码'],
+ ['调拨下发单','接收单位、数量、批号/芯片号段、下发人','TNR专供物资仅下发合作医院'],
+ ['医院接收确认','签收/驳回，分库入账','自采库 / TNR调拨库 / 常规库互不混账'],
+ ['诊疗消耗明细','处方或诊疗单关联物料批次，自动扣减','一猫一处方，扣减可追溯到单只动物'],
+ ['异动台账','过期、破损、盘亏、退回','需原因+照片+审核']
+])}</div>
+<div class="tab-pane" data-pane="cost">${table(['成本类别','采集来源','公示口径'],[
+ ['食品','收容中心喂养领用记录','按年度汇总（可按月追溯），仅实物消耗量口径（不含财务收支）'],
+ ['药品与疫苗','采购/调拨/消耗台账','按品类统计消耗量'],
+ ['诊疗与绝育','医院诊疗单/手术记录','按项目统计例数与消耗'],
+ ['人工','出勤与岗位工时登记','按工时与岗位统计，不含薪资发放'],
+ ['运输与无害化','转运单/无害化处置单','按趟次/只数统计']
+])}</div>
+<div class="tab-pane" data-pane="pub">${table(['公示对象','公示内容','周期','形式'],[
+ ['基金会 / 慈善总会','TNR捕捉绝育放归量、物资使用、成本消耗明细','年度','全量导出 Excel'],
+ ['政府财政','收容中心数量变化、成本台账、补贴申请佐证材料','年度','全量导出 Excel / 打印盖章版'],
+ ['内部留存','全量业务台账、物资流向、免疫与犬证统计','年度','全量导出 Excel（按脱敏规则）']
+])} ${note('<b>已确认口径：</b>年度公示、全量导出 Excel；所有导出均为「业务量 + 实物/成本消耗」，不涉及收费收入、资金账户与财务收支；宠主身份证号、手机号按脱敏规则导出。')}<div style="margin-top:10px"><button class="btn sm" data-toast="已生成年度全量 Excel 导出包（原型演示）">年度全量导出 Excel</button></div></div>`)}`;
+
+/* ---------- 农业农村局端 ---------- */
+PAGES['agri-dashboard']=()=>`
+${kpi([['本月TNR捕捉','128 只','较上月 +12%','acc'],['本月免疫点发证','342 张','覆盖 26 个免疫点','ok'],['区级巡查待办','8 项','抽检/异常核查','warn'],['犬证已核发(公安)','1,206 张','公安同步数据'],['在库收容动物','86 只','全市唯一收容中心实时'],['TNR物资库存预警','3 项','麻醉剂/芯片/疫苗','err']])}
+<div class="grid2">
+${panel('全市业务协同总览',barChart([['TNR放归率','86%',86],['免疫证备案同步率','100%',100],['犬证办理覆盖率','74%',74],['收容领养率','31%',31],['领养回访合格率','95%',95]]))}
+${panel('待办与风险提醒',`<ul style="padding-left:18px;font-size:12px;line-height:2">
+<li><span class="badge err">资质到期</span> 示例动物医院A《动物诊疗许可证》30日内到期 <button class="link" data-goto="agri-org">市级批复/区级巡查</button></li>
+<li><span class="badge warn">区级巡查</span> 8 项免疫点发证记录与医院处方待抽查 <button class="link" data-goto="agri-immunity">去巡查</button></li>
+<li><span class="badge warn">库存预警</span> 示例合作医院B TNR专用麻醉剂低于安全库存 <button class="link" data-goto="agri-material">查看调拨</button></li>
+<li><span class="badge info">监测提醒</span> 12月动物疫病样本采集任务进行中 <button class="link" data-goto="agri-disease">查看</button></li>
+</ul>`)}
+</div>
+${panel('市/区数据权限说明',note('当前层级：<b>'+esc(state.level||'市级')+'</b>。<b>市级</b>：审核批复创建免疫点与 TNR 合作医院、管理全市唯一收容所、物资调拨与年度全量导出；<b>区级</b>：辖区机构日常巡查、发证与处方抽查、异常上报（无创建/终审权）。切换左侧层级按钮可体验权限范围变化。'))}`;
+PAGES['agri-tnr']=()=>`
+${stepper([{n:'捕捉登记',m:'物业签名'},{n:'转运医院',m:'签收/驳回'},{n:'诊疗绝育',m:'处方/库存'},{n:'出院分流',m:'放归/领养/无害化'},{n:'回收放归',m:'原小区双签'}],-1)}
+${filters([{label:'区县',ph:'全部区县'},{label:'医院',ph:'全部合作医院'},{label:'状态',ph:'全部状态'},{label:'时间',ph:'本月'},{tag:'btn',label:'查询'},{tag:'btn',label:'导出TNR台账',cls:'ghost'}])}
+${panel('TNR 全过程监管明细',table(['TNR单号','捕捉小区/物业','数量','接收医院','诊疗情况','当前状态','操作'],[
+ [['TNR-2612-018','示例区·示例小区A / 示例物业','6','示例动物医院甲','绝育5/免疫6/芯片6',['诊疗中','badge']],['查看','link']],
+ [['TNR-2612-017','示例区·示例小区B / 示例物业','4','示例动物医院乙','已完成，待回收放归',['待回收','badge']],['查看','link']],
+ [['TNR-2612-016','示例区·示例小区C / 示例物业','3','示例动物医院甲','2只放归/1只上架领养',['已闭环','badge']],['查看','link']],
+ [['TNR-2612-015','示例区·示例小区D / 示例物业','2','示例动物医院丙','1只死亡转无害化',['无害化','badge']],['查看','link']]
+]))}
+${note('农业局可下钻查看每一单的<b>物业交接签名、转运签收单、医院处方与诊疗单、物资扣减明细、放归/无害化单</b>，并可标记异常与退回补正。')}`;
+PAGES['agri-immunity']=()=>`
+${kpi([['本月免疫点发证','342 张','即时发证','ok'],['备案免疫点','26 家','市级批复创建'],['区级巡查待办','8 项','','warn'],['发证异常预警','2 项','抽查发现','err']])}
+${panel('免疫点即时发证 · 自动备案监管',filters([{label:'免疫点',ph:'全部'},{label:'区县',ph:'全部'},{label:'备案状态',ph:'全部'},{tag:'btn',label:'区级抽查'},{tag:'btn',label:'年度导出 Excel',cls:'ghost'}]))}
+${panel('电子免疫证备案流水（免疫点接种同时发证，无需事前审批）',table(['电子免疫证号','宠物/主人','免疫点','疫苗批号','芯片号','发证时间','同步公安','巡查状态'],[
+ [['IM-2612-0081','示例犬·豆豆 / 张**','示例动物医院甲','RB-2611-04','XYCHIP-8800123','2026-12-22',['已同步','badge ok']],['正常','badge ok']],
+ [['IM-2612-0080','示例犬·小黑 / 王**','示例动物医院乙','RB-2611-09','XYCHIP-8800122','2026-12-22',['已同步','badge ok']],['待抽查','badge warn']],
+ [['IM-2612-0079','示例猫·咪咪 / 李**','示例动物医院甲','RB-2611-04','XYCHIP-8800121','2026-12-21',['已同步','badge ok']],['正常','badge ok']],
+ [['IM-2612-0078','示例犬·旺财 / 赵**','示例动物医院丙','RB-2611-02','','2026-12-20',['已同步','badge ok']],['异常：缺芯片','badge err']]
+]))}
+${note('<b>已确认口径：</b>免疫点在为宠物免疫的同时<b>直接发放电子免疫证</b>，系统自动备案并同步公安办证前置条件、提醒宠主答题；<b>无需纸质免疫证拍照上传，也不设逐件事前审核</b>。市级负责免疫点资质审核批复创建，区级负责日常巡查与抽查纠错；狂犬疫苗到期自动提醒续种与犬证年审。','ok')}`;
+PAGES['agri-disease']=()=>`
+${panel('疫病监测与样本采集',filters([{label:'月份',ph:'2026-12'},{label:'采样点',ph:'全部'},{tag:'btn',label:'新增采样记录'}]))}
+${panel('监测记录',table(['采样编号','时间/地点','样本类型','数量','检测项目','结果','上报状态'],[
+ [['SMP-2612-01','2026-12-10 / 示例小区A','血液/拭子','12','猫瘟、狂犬抗体',['阴性','badge ok']],['已上报','badge ok']],
+ [['SMP-2612-02','2026-12-14 / 示例收容中心','拭子','8','犬瘟、细小、狂犬',['1例疑似','badge warn']],['复核中','badge warn']],
+ [['SMP-2612-03','2026-12-18 / 示例小区E','血液','5','人兽共患病筛查',['阴性','badge ok']],['已上报','badge ok']]
+]))}
+${note('按 TNR 方案：每年 12 月不定点对放归流浪猫回捕采样，发现烈性传染病立即上报并联动无害化与应急处置。')}`;
+PAGES['agri-org']=()=>`
+${kpi([['TNR合作医院','18 家','市级批复创建','ok'],['免疫点','26 家','市级批复创建','ok'],['收容机构','1 家','全市唯一·市级直属'],['资质临期预警','2 家','区级巡查发现','err']])}
+${panel('机构资质 · 市级审核批复创建 / 区级日常巡查',filters([{label:'机构类型',ph:'全部'},{label:'区县',ph:'全部'},{label:'合作状态',ph:'全部'},{tag:'btn',label:'市级新增批复'},{tag:'btn',label:'区级巡查登记',cls:'sec'}]))}
+${panel('机构清单',table(['机构名称','类型','区县','许可证/协议编号','合作范围','有效期','状态','操作'],[
+ [['示例动物医院甲','TNR合作医院+免疫点','示例区','动诊字-示例-001','TNR诊疗/免疫并即时发证/芯片','2027-05-31',['有效','badge']],['市级批复/区级巡查','link']],
+ [['示例动物医院乙','TNR合作医院','示例区','动诊字-示例-002','TNR绝育/驱虫/免疫','2027-03-20',['有效','badge']],['市级批复/区级巡查','link']],
+ [['示例动物医院丙','免疫点','示例区','动诊字-示例-003','免疫接种并即时发放电子免疫证','2026-12-28',['临期','badge err']],['区级巡查催办','link']],
+ [['示例康茁收容中心','市级收容中心（全市唯一）','市级','收容备案-示例-001','收容/领养/无害化交接','2028-01-01',['有效','badge']],['查看','link']]
+]))}
+${panel('区级日常巡查台账',table(['巡查日期','区县','被巡查机构','巡查内容','发现问题','处理'],[
+ ['2026-12-22','示例区','示例动物医院丙','免疫证发放、疫苗批号、处方与库存','许可证30日内到期','提醒续期+上报市级'],
+ ['2026-12-20','示例区','示例动物医院甲','TNR专库账实、一宠一处方','无',['正常','badge ok']]
+]))}
+${note('<b>已确认分工：</b>免疫点与 TNR 合作医院由<b>市级审核批复创建</b>（含协议与资质），<b>区级只做日常巡查管理</b>、抽查纠错与异常上报，不具创建/终审权；收容所<b>全市仅一家</b>，市级直属。医院准入条件按 TNR 方案执行。','ok')}`;
+PAGES['agri-vet']=()=>`
+${panel('执业兽医资格监管',filters([{label:'所属机构',ph:'全部'},{label:'资格状态',ph:'全部'},{tag:'btn',label:'核验资格'}]))}
+${panel('医师名册',table(['姓名','所属机构','执业兽医资格证号','注册范围','手术/麻醉权限','有效期','状态'],[
+ [['示例医师A','示例动物医院甲','执兽-示例-1001','犬猫诊疗','绝育/麻醉/芯片','2027-06-30',['有效','badge ok']]],
+ [['示例医师B','示例动物医院乙','执兽-示例-1002','犬猫诊疗','绝育/免疫','2027-02-28',['有效','badge ok']]],
+ [['示例医师C','示例动物医院丙','执兽-示例-1003','犬猫诊疗','仅免疫接种','2026-12-30',['临期','badge err']]]
+]))}
+${note('诊疗单、处方、绝育手术、免疫接种均强制绑定执业兽医资格；资格失效期间系统禁止开具对应诊疗项目。')}`;
+PAGES['agri-hospital']=()=>`
+${kpi([['本月诊疗单','286 份',''],['TNR处方','148 份',''],['异常抽查','6 份','待复核','warn'],['库存核对偏差','2 项','']])}
+${panel('医院处方 / 诊疗单抽查',filters([{label:'医院',ph:'全部'},{label:'业务类型',ph:'TNR/正常'},{label:'日期',ph:'本月'},{tag:'btn',label:'抽查导出'}]))}
+${panel('单据列表',table(['单号','医院','业务类型','动物编号','诊断/项目','医师','物资扣减','状态'],[
+ [['RX-2612-101','示例动物医院甲','TNR','TNR-2612-018','绝育+驱虫+免疫','示例医师A','疫苗1/驱虫1/芯片1',['合规','badge ok']]],
+ [['RX-2612-100','示例动物医院甲','正常宠主','PET-2611-032','狂犬免疫+芯片','示例医师A','疫苗1/芯片1',['合规','badge ok']]],
+ [['RX-2612-099','示例动物医院乙','TNR','TNR-2612-015','绝育+镇痛','示例医师B','麻醉剂1(自采库?)',['待复核','badge err']]]
+]))}
+${note('<b>监管重点</b>：TNR 动物不得扣减医院自采库物资；单据与库存异动、芯片号绑定不一致时自动标红预警。')}`;
+PAGES['agri-material']=()=>`
+${kpi([['政府调拨批次','24 批',''],['TNR芯片发放','1,280 枚',''],['疫苗发放','1,120 支',''],['异常预警','3 项','账实不符/临期','err']])}
+${panel('全链路物资监管（采购 → 调拨 → 接收 → 消耗 → 库存）',stepper([{n:'统一采购',m:'政府/收容中心'},{n:'调拨下发',m:'按合作医院'},{n:'医院签收',m:'入TNR专库'},{n:'诊疗扣减',m:'处方关联批次'},{n:'盘点公示',m:'账实核对'}],-1))}
+${panel('调拨与库存总表',filters([{label:'物资',ph:'全部'},{label:'接收医院',ph:'全部'},{tag:'btn',label:'新增调拨单'},{tag:'btn',label:'导出物资台账',cls:'ghost'}]))}
+${panel('明细',table(['调拨单号','物资','批号/号段','发放单位','接收医院','数量','已消耗','剩余','状态'],[
+ [['DB-2612-011','狂犬疫苗','RB-2611-04','农业农村局','示例动物医院甲','100','68','32',['正常','badge ok']]],
+ [['DB-2612-010','TNR专用芯片','8800101-8800200','农业农村局','示例动物医院乙','100','74','26',['正常','badge ok']]],
+ [['DB-2612-009','麻醉剂','MA-2610-02','农业农村局','示例动物医院丙','20','18','2',['低库存','badge err']]],
+ [['DB-2612-008','消毒药','XD-2609-01','收容中心','示例动物医院甲','50','41','9',['正常','badge ok']]]
+]))}
+${note('医院<b>自采库物资</b>由医院自行维护，农业局可查不可调拨；<b>TNR调拨库物资</b>禁止用于正常宠主业务，系统按库位与批次强校验。')}`;
+PAGES['agri-shelter']=()=>`
+${kpi([['全市在库','86 只','全市唯一收容中心'],['本月进库','42 只','城管/公安/农业送交'],['本月出库','37 只',''],['无害化','4 只','']])}
+${panel('市级唯一收容中心 · 日常监管',table(['收容机构','期初在库','本月进库','认领','领养','放归','死亡/无害化','期末在库','状态'],[
+ [['示例康茁收容中心（全市唯一）','78','42','6','9','17','4','84',['正常','badge ok']]]
+]))}
+${panel('各区县送交单位统计',table(['送交单位','本月送交批次','送交数量','犬','猫','回执状态'],[
+ ['示例区城管局','11','18','12','6','已回执'],['示例区公安分局','7','14','11','3','已回执'],['示例区农业农村局','5','10','4','6','已回执']
+]))}
+${panel('抽查入口',note('可下钻查看：每日喂养/消杀记录、绝育免疫记录、食品与药品消耗、人工与诊疗成本台账、无害化处理单与交接签名。'))}
+<div style="margin-top:10px"><button class="btn sec sm" data-goto="shelter-ledger">进入收容数量变化台账 →</button> <button class="btn sec sm" data-goto="shelter-cost">进入成本台账 →</button></div>`;
+PAGES['agri-report']=()=>`
+${panel('年度统计与全量 Excel 导出（不含财务收支）',`
+<div class="tabs">${[['y','年度业务统计'],['d','按区县统计'],['f','基金会年度公示'],['c','财政补贴佐证']].map((t,i)=>'<button class="tab '+(i===0?'active':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')}</div>
+<div class="tab-pane active" data-pane="y">${table(['年度','TNR捕捉','绝育','免疫点发证','放归','领养','无害化','收容进库','犬证核发(公安)'],[
+ ['2026年度(示例汇总)','1,359','1,217','1,284','1,067','141','29','417','2,389']
+])}</div>
+<div class="tab-pane" data-pane="d">${table(['区县','TNR捕捉','免疫点发证','犬证核发','送交收容中心','TNR合作医院'],[
+ ['示例区A','54','138','486','42','7'],['示例区B','43','102','392','31','6'],['示例区C','31','78','328','27','5']
+])}</div>
+<div class="tab-pane" data-pane="f">${note('<b>已确认口径：</b>面向基金会/慈善总会<b>年度公示</b>，以<b>全量导出 Excel</b> 交付；内容为 TNR 捕捉/绝育/放归量、物资使用、成本消耗明细，不含任何资金收支。')}<div style="margin-top:10px">${table(['年度公示项','数量','单位','对应台账'],[['捕捉流浪猫','1,359','只','TNR捕捉台账'],['绝育手术','1,217','例','诊疗台账'],['狂犬疫苗消耗','1,284','支','物资消耗台账'],['TNR芯片植入','1,261','枚','芯片台账'],['食品消耗','7,420','kg','收容成本台账']])}</div></div>
+<div class="tab-pane" data-pane="c">${note('面向财政补贴申请：年度汇总<b>收容数量变化、绝育免疫工作量、食品/药品/诊疗/人工/无害化成本消耗</b>，全量导出 Excel（可打印盖章）。')}<div style="margin-top:10px"><button class="btn sm" data-toast="已生成年度全量 Excel（原型演示）">导出年度佐证 Excel</button></div></div>
+`,{right:'<button class="btn" data-toast="已导出年度全量 Excel（含全部台账 Sheet，脱敏后，原型演示）">年度全量导出 Excel</button>'})}`;
+/* ============ PART 2：公安局端 + 收容中心端 ============ */
+PAGES['police-dashboard']=()=>`
+${kpi([['有效犬证','1,206 张','','ok'],['待派出所核查','23 件','','warn'],['待分局发证','11 件','江夏?示例区','warn'],['本月年审','84 件',''],['积分冻结犬证','3 张','','err'],['扫码核查次数','1,842 次','']])}
+${panel('三级职责分工（切换左侧层级体验不同视图）',`
+<div class="grid3">
+<div class="rolecard"><div class="rc-top"><div class="rc-icon">${ic('home')}</div><h3>派出所（一级）</h3></div><p>按犬主住所街道自动分派；核查免疫证、犬种禁养、身份与住址真实性、犬只照片与芯片一致性；可驳回补正。</p></div>
+<div class="rolecard"><div class="rc-top"><div class="rc-icon">${ic('file')}</div><h3>区县分局（二级）</h3></div><p>复核派出所核查结论，核发电子犬证编号与犬牌编号/二维码，办理变更、注销、年审与积分处置。</p></div>
+<div class="rolecard"><div class="rc-top"><div class="rc-icon">${ic('building')}</div><h3>市公安局（管理）</h3></div><p>禁养犬目录与办证规则维护、全市数据统计、区县考核、警务通与执法联动；不直接核发犬证。</p></div>
+</div>`)}
+${panel('办证链路实时进展',stepper([{n:'宠主申报',m:'H5/医院代办'},{n:'免疫证',m:'免疫点即时发证'},{n:'法规答题',m:'合格'},{n:'派出所核查',m:'街道一一对应'},{n:'分局发证',m:'犬证+犬牌'},{n:'年审',m:'年度复核'}],3))}
+${note('当前层级：<b>'+esc(state.level||'市公安局')+'</b>。市局看全市统计并维护禁养目录与积分规则，分局看本区发证，派出所看本街道核查待办。<b>宠主建档选择街道，街道与派出所完整一一对应，无跨街道路由</b>。','ok')}`;
+
+PAGES['police-station']=()=>`
+${panel('派出所一级核查',filters([{label:'辖区街道',ph:'示例街道'},{label:'状态',ph:'待核查'},{tag:'btn',label:'通过并推送分局'},{tag:'btn',label:'驳回补正',cls:'err'}]))}
+${panel('按住所街道分派的待核查清单',table(['申请编号','犬主/住址(街道)','犬只信息','免疫证号','芯片号','答题','核查要点','状态','操作'],[
+ [['DZ-2612-043','张** / 示例区·示例街道A','示例犬·豆豆 / 柯基','IM-2612-0079','XYCHIP-8800121',['合格','badge ok'],'非禁养/住址一致',['待核查','badge']],['核查','link']],
+ [['DZ-2612-042','王** / 示例区·示例街道A','示例犬·小黑 / 中华田园犬','IM-2612-0075','XYCHIP-8800118',['合格','badge ok'],'非禁养/住址一致',['待核查','badge']],['核查','link']],
+ [['DZ-2612-041','刘** / 示例区·示例街道B','示例犬·大壮 / 禁养犬种','IM-2612-0070','XYCHIP-8800110',['合格','badge ok'],'禁养犬种拦截',['已驳回','badge err']],['查看','link']]
+]))}
+${panel('核查弹窗示例（点击「核查」体验表单）',formGrid([
+ {label:'核对犬主身份证与居住证明',type:'select',opts:['一致','不一致，需补正'],req:true},
+ {label:'核对免疫证有效性',type:'select',opts:['有效','已过期/无效'],req:true},
+ {label:'禁养犬种校验',type:'select',opts:['非禁养犬','禁养犬']},
+ {label:'芯片扫描与档案一致性',type:'select',opts:['一致','未植芯/不一致']},
+ {label:'实地/线上核查备注',type:'textarea',ph:'填写核查情况、现场照片说明',full:true}
+],'派出所核查结论'))}
+${note('<b>已确认路由规则：</b>创建宠物主地址时选择街道，<b>街道与派出所一一完整对应</b>，系统自动分派至对应派出所（不存在跨街道手工改派）；核查通过后推送所属<b>区县分局</b>发证，不通过退回宠主/医院补正并说明原因。禁养犬目录与积分规则由市级统一维护。','ok')}`;
+
+PAGES['police-branch']=()=>`
+${kpi([['待分局发证','11 件','','warn'],['本月核发','94 张','','ok'],['变更/补办','6 件',''],['注销','2 件','']])}
+${panel('分局审核发证',filters([{label:'派出所',ph:'全部'},{label:'状态',ph:'待发证'},{tag:'btn',label:'批量核发'}]))}
+${panel('待发证清单',table(['申请编号','上报派出所','犬主','犬只/芯片','免疫证','审核','操作'],[
+ [['DZ-2612-039','示例街道A派出所','陈**','示例犬·来福 / XYCHIP-8800115',['有效','badge ok'],['核查通过','badge ok'],['核发犬证','link']]],
+ [['DZ-2612-038','示例街道B派出所','周**','示例犬·团子 / XYCHIP-8800112',['有效','badge ok'],['核查通过','badge ok'],['核发犬证','link']]],
+ [['DZ-2612-037','示例街道C派出所','吴**','示例犬·贝贝 / XYCHIP-8800109',['有效','badge ok'],['待补照片','badge err'],['退回','link']]]
+]))}
+${panel('核发结果示例（发证后自动生成）',`
+<div class="kv">${[['电子犬证编号','XY-QZ-2026-001206'],['犬牌编号','XY-DP-001206'],['犬证二维码','用于警务通/城管/公众扫码核查（脱敏）'],['有效期','自发证之日起一年，与狂犬免疫有效期联动'],['后续提醒','疫苗到期前30天推送续种与年审提醒']].map(k=>'<div class="kv-item"><div class="k">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>').join('')}</div>
+<div style="margin-top:12px">${note('实现「免疫证 + 养犬证」双证合一数据关联；犬牌二维码可获取<b>脱敏后的宠主联系方式</b>用于走失归还。')}</div>`)}`;
+
+PAGES['police-city']=()=>`
+${kpi([['全市有效犬证','1,206','','ok'],['区县分局','9 个',''],['派出所','62 个',''],['禁养犬名录','12 类','']])}
+<div class="grid2">
+${panel('各区县办证进度',barChart([['示例区A','486',90],['示例区B','392',73],['示例区C','328',61],['示例县D','186',35],['示例县E','124',23]]))}
+${panel('市局规则维护',formGrid([
+ {label:'禁养犬目录维护（市级维护）',type:'select',opts:['查看/编辑禁养犬名录']},
+ {label:'办证所需材料与答题合格线（市级维护）',type:'select',opts:['法规题库 / 80分合格']},
+ {label:'积分扣减与强制收容规则（市级维护）',type:'select',opts:['按《襄阳市养犬管理条例》配置']},
+ {label:'警务通对接与数据同步',type:'select',opts:['接口配置 / 同步日志']}
+],false))}
+</div>
+${panel('全市执法与办证统计',table(['区县','分局','派出所数','免疫证同步','犬证核发','年审完成','积分冻结','办证覆盖率'],[
+ ['示例区A','示例分局A','14','486','486','132','1','78%'],['示例区B','示例分局B','12','392','392','96','1','74%'],['示例区C','示例分局C','11','328','328','84','1','71%']
+]))}`;
+
+PAGES['police-scan']=()=>`
+${panel('芯片 / 犬牌二维码扫码核查',`<div class="filterbar"><input class="input" style="width:280px" placeholder="扫码或输入芯片号 / 犬证号 / 档案号，如 XYCHIP-8800121"><button class="btn" data-toast="已查询到示例档案（原型演示）">立即核查</button><button class="btn sec" data-toast="已调起摄像头模拟扫码">模拟扫码</button></div>`)}
+${panel('核查结果（一码看全周期）',`
+<div class="grid2">
+<div class="kv">${[['动物档案号','PET-2611-032'],['芯片号','XYCHIP-8800121'],['宠物信息','示例犬·豆豆 / 柯基 / 公 / 2岁'],['来源','宠主申报（非TNR/收容）'],['电子免疫证',['有效 · IM-2612-0079','badge ok']],['电子养犬证',['有效 · XY-QZ-2026-001206','badge ok']]].map(k=>'<div class="kv-item"><div class="k">'+k[0]+'</div><div class="v">'+(Array.isArray(k[1])?badge(k[1][0]):k[1])+'</div></div>').join('')}</div>
+<div class="kv">${[['犬主','张**（手机号脱敏）'],['住所辖区','示例区·示例街道A'],['积分状态','12分 / 无违规'],['走失状态','无走失记录'],['收容/TNR关联','无'],['最近免疫','2026-12-22 · 示例动物医院甲']].map(k=>'<div class="kv-item"><div class="k">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>').join('')}</div>
+</div>
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-toast="已进入违规登记表单">登记违规</button><button class="btn sec sm" data-goto="city-lost">关联走失</button><button class="btn ghost sm" data-toast="已复制脱敏联系信息">查看脱敏联系方式</button></div>`)}
+${note('城管、社区、物业、公众均可扫码查询；<b>公众端仅显示脱敏信息与证照状态</b>，执法端显示完整核查信息。')}`;
+
+PAGES['police-score']=()=>`
+${panel('违法行为与积分制',filters([{label:'区县',ph:'全部'},{label:'类型',ph:'全部'},{tag:'btn',label:'新增处罚/扣分'}]))}
+${panel('违规记录',table(['记录编号','犬主/犬证','违规行为','依据条款','扣分','处理结果','状态','操作'],[
+ [['WF-2612-012','张** / XY-QZ-2026-001206','遛犬未牵绳','《襄阳市养犬管理条例》','-3','警告+整改',['已处理','badge ok']],['查看','link']],
+ [['WF-2612-011','李** / XY-QZ-2026-000981','犬证逾期未年审','条例第×条','-2','限期年审',['待处理','badge warn']],['处理','link']],
+ [['WF-2612-010','赵** / XY-QZ-2026-000512','积分扣完','强制收容规则','-12','强制收容+重考',['冻结','badge err']],['查看','link']]
+]))}
+${stepper([{n:'违规登记/随手拍',m:'公安/城管/公众'},{n:'核实与扣分',m:'记入犬只档案'},{n:'积分扣完',m:'犬证冻结标黑'},{n:'强制收容',m:'送收容中心'},{n:'重新学习考试',m:'1个月内恢复资格'}],2)}
+${note('<b>待确认：</b>积分分值表、扣分复位周期、强制收容执行单位与「1个月内未重获资格视为放弃饲养」的处置流程。')}`;
+
+PAGES['police-lost']=()=>`
+${panel('走失犬只与收容认领协同',filters([{label:'状态',ph:'全部'},{tag:'btn',label:'发布走失协查'}]))}
+${panel('比对列表',table(['编号','类型','宠物特征/芯片','发布人/来源','位置/时间','匹配建议','状态'],[
+ [['LOST-2612-05','市民走失','示例犬·豆豆 / XYCHIP-8800121','张**','示例小区A / 12-20',['收容中心在库疑似匹配','badge warn']],['待认领','badge']],
+ [['FOUND-2612-03','收容待认领','示例犬·小黄 / 无芯片','示例收容中心','示例街道B / 12-22',['待发布招领','badge info']],['公示中','badge']]
+]))}
+${note('市民 H5 发布丢失 → 系统按芯片号/特征/区域自动与<b>收容中心进站档案、TNR 在途动物</b>比对，命中后推送派出所/收容中心协助认领。')}`;
+
+/* ---------- 收容中心端 ---------- */
+PAGES['shelter-dashboard']=()=>`
+${kpi([['当前在库','86 只','日结台账','acc'],['今日进库','5 只','城管2/公安2/农业1'],['今日出库','3 只','认领1/领养1/无害化1'],['待绝育/免疫','12 只',''],['本月食品消耗','620 kg','成本台账'],['待审核领养','4 件','','warn']])}
+<div class="grid2">
+${panel('在库数量变化（近7日）',barChart([['12-18','84',84],['12-19','83',83],['12-20','85',85],['12-21','82',82],['12-22','84',84],['12-23','85',85],['12-24','86',86]]))}
+${panel('今日待办',`<ul style="padding-left:18px;font-size:12px;line-height:2">
+<li><span class="badge warn">待接收</span> 示例区城管送交 2 只流浪犬 <button class="link" data-goto="shelter-intake">登记进站</button></li>
+<li><span class="badge warn">待处置</span> 3 只动物达到绝育/免疫计划 <button class="link" data-goto="shelter-medical">去处理</button></li>
+<li><span class="badge info">待审核</span> 4 份领养申请线下资料待补录 <button class="link" data-goto="shelter-adoption">去审核</button></li>
+<li><span class="badge err">待交接</span> 1 具死亡动物待无害化处理中心接收 <button class="link" data-goto="shelter-out">登记出库</button></li>
+</ul>`)}
+</div>
+${note('收容中心接收<b>各区县城管、公安、农业部门</b>捕捉送交的流浪猫狗，统一进行喂养、治疗、绝育、免疫、死亡处置与领养；所有进出库与成本消耗自动入台账。')}`;
+
+PAGES['shelter-intake']=()=>`
+${panel('进站登记与建档',formGrid([
+ {label:'送交单位',type:'select',opts:['示例区城管局','示例公安分局','示例农业农村局','市民/物业移交','TNR捕捉点转入'],req:true},
+ {label:'送交人 / 联系电话',req:true,ph:'示例：王** / 138****0000'},
+ {label:'收容原因',type:'select',opts:['流浪犬','流浪猫','走失待认领','伤人/禁养犬','患病救助','其他'],req:true},
+ {label:'发现地点 / 所属区县',ph:'自动定位或手动选择',req:true},
+ {label:'数量 / 物种 / 品种',ph:'如：2只 / 犬 / 中华田园犬'},
+ {label:'是否有芯片',type:'select',opts:['无','有（扫码带入档案）']},
+ {label:'进站照片（整体+单只）',ph:'上传附件（演示占位）',full:true},
+ {label:'送交回执与交接签名',ph:'送交单位与收容中心双签',full:true}
+],'进站登记并生成档案'))}
+${panel('今日进站记录',table(['档案编号','送交单位','物种/品种','发现地点','收容原因','芯片','入库时间','状态'],[
+ [['SY-2612-086','示例区城管局','犬/田园犬','示例街道A','流浪犬','无','2026-12-24 09:20',['在库','badge']]],
+ [['SY-2612-085','示例公安分局','犬/柯基','示例街道C','走失待认领','XYCHIP-8800119','2026-12-24 08:45',['在库','badge']]],
+ [['SY-2612-084','示例农业农村局','猫/狸花','示例小区D','患病救助','无','2026-12-23 17:10',['诊疗中','badge']]]
+]))}
+${note('若扫描到已有芯片，系统自动关联<b>全局动物主档</b>，带出免疫、犬证、TNR/历史收容记录，并通知狗主认领。')}`;
+
+PAGES['shelter-care']=()=>`
+${kpi([['在库笼位','86 / 120','占用率72%'],['今日喂食','86 只','已登记'],['今日消杀','3 区','已完成'],['健康异常','2 只','需观察','warn']])}
+${panel('日常养护与巡检登记',formGrid([
+ {label:'日期/班次',type:'select',opts:['2026-12-24 上午','2026-12-24 下午']},
+ {label:'区域/笼位',type:'select',opts:['A区犬舍','B区猫舍','C区隔离观察区']},
+ {label:'喂养记录（食品品类/用量）',ph:'如：成犬粮 12kg'},
+ {label:'消杀记录（药品/方式）',ph:'如：消毒液 1:200 喷洒'},
+ {label:'健康巡检异常',type:'select',opts:['无异常','食欲差','呕吐/腹泻','外伤','需隔离']},
+ {label:'饲养员',ph:'示例姓名'},
+ {label:'备注与照片',type:'textarea',ph:'异常个体编号、处置说明',full:true}
+],'登记养护记录'))}
+${panel('养护台账',table(['日期','区域','在库数','食品消耗','消杀用药','异常','登记人'],[
+ ['2026-12-24','A区犬舍','48','成犬粮 18kg','消毒液 2L','1只食欲差','示例饲养员'],
+ ['2026-12-24','B区猫舍','34','猫粮 9kg','消毒液 1L','无','示例饲养员'],
+ ['2026-12-24','C区隔离区','4','幼猫粮 1.5kg','消毒液 0.5L','1只腹泻观察','示例饲养员']
+]))}`;
+
+PAGES['shelter-medical']=()=>`
+${panel('收容动物保健与医疗',filters([{label:'项目',ph:'全部'},{tag:'btn',label:'新增保健/转医记录'}]))}
+${panel('驱虫 / 免疫 / 绝育 / 站内诊疗',table(['档案编号','动物','项目','药品/批次','执行人/医师','日期','去向','状态'],[
+ [['SY-2612-086','示例犬·大黄','体内外驱虫','驱虫药-示例批','示例兽医','2026-12-24','站内',['已完成','badge ok']]],
+ [['SY-2612-081','示例猫·花花','绝育手术','麻醉剂-示例批','示例动物医院甲','2026-12-22','转合作医院',['已完成','badge ok']]],
+ [['SY-2612-079','示例犬·小白','狂犬免疫','RB-2611-04','示例兽医','2026-12-21','站内',['已完成','badge ok']]],
+ [['SY-2612-084','示例猫·狸花','诊疗观察','—','示例兽医','2026-12-23','隔离区',['观察中','badge warn']]]
+]))}
+${note('站内用药同样扣减收容中心物资库；<b>转合作医院</b>时生成转诊/转运单，医院按 TNR 或收容业务分账诊疗并回传病历。')}`;
+
+PAGES['shelter-out']=()=>`
+${panel('出库处置登记',formGrid([
+ {label:'动物档案编号',ph:'扫码或输入 SY-2612-xxx',req:true},
+ {label:'出库方式',type:'select',opts:['主人认领','领养出库','原地放归','死亡无害化处理','转医院诊疗'],req:true},
+ {label:'认领人/领养人信息',ph:'身份证、联系方式（脱敏展示）'},
+ {label:'无害化处置单号',ph:'死亡/安乐死时必填'},
+ {label:'交接签名',ph:'认领人/领养人/无害化中心双签',full:true},
+ {label:'出库照片与备注',type:'textarea',ph:'',full:true}
+],'确认出库并更新数量台账'))}
+${panel('近期出库',table(['档案编号','动物','出库方式','经办/接收方','证明材料','时间','状态'],[
+ [['SY-2612-078','示例犬·球球','主人认领','李**','身份证+签字+照片','2026-12-24',['已完成','badge ok']]],
+ [['SY-2612-072','示例猫·奶糖','领养出库','陈**','协议登记+承诺书','2026-12-23',['已完成','badge ok']]],
+ [['SY-2612-069','示例犬·老黑','死亡无害化','示例无害化处理中心','无害化处理单+交接签名','2026-12-23',['已完成','badge ok']]]
+]))}`;
+
+PAGES['shelter-ledger']=()=>`
+${kpi([['期初在库','78 只','2026-12-01'],['本月进库','42 只',''],['本月出库','37 只',''],['期末在库','83 只','自动核算','ok']])}
+${panel('动物数量变化台账（日结 / 月结）',`
+<div class="tabs"><button class="tab active" data-tab="day">日结台账</button><button class="tab" data-tab="month">月度汇总</button><button class="tab" data-tab="formula">核算规则</button></div>
+<div class="tab-pane active" data-pane="day">${table(['日期','期初','进库','认领','领养','放归','死亡/无害化','期末','核对'],[
+ ['2026-12-22','83','4','1','1','1','0','84',['一致','badge ok']],
+ ['2026-12-23','84','5','1','2','2','1','83',['一致','badge ok']],
+ ['2026-12-24','83','5','1','1','1','1','84',['一致','badge ok']]
+])}</div>
+<div class="tab-pane" data-pane="month">${table(['月份','期初','进库','认领','领养','放归','死亡/无害化','期末'],[
+ ['2026-10','72','36','5','7','12','2','82'],['2026-11','82','39','4','9','19','3','85'],['2026-12','78','42','6','9','17','4','84']
+])}</div>
+<div class="tab-pane" data-pane="formula">${note('<b>自动核算公式：</b>期末在库 = 期初在库 + 进库 − 认领 − 领养 − 放归 − 死亡/无害化。<br>每条出库必须绑定对应单据与交接签名，否则不允许结账。')}</div>`,{right:'<button class="btn sec sm" data-toast="已导出数量变化台账（原型演示）">导出台账</button>'})}`;
+
+PAGES['shelter-cost']=()=>`
+${note('<b>重要边界：</b>本页仅记录<b>食品、药品、诊疗、人工、运输、无害化</b>等实物与成本消耗台账，用于公示与财政补贴申请佐证；<b>不做资金收支、收费、报销与财务管理</b>。','ok')}
+${kpi([['本月食品消耗','620 kg','',''],['药品/疫苗消耗','184 件',''],['诊疗/绝育例数','52 例',''],['人工工时','640 小时','']])}
+${panel('成本消耗明细台账',filters([{label:'类别',ph:'全部'},{label:'月份',ph:'2026-12'},{tag:'btn',label:'新增消耗记录'},{tag:'btn',label:'年度全量导出Excel',cls:'ghost'}]))}
+${panel('明细',table(['日期','类别','品名/项目','数量','单位','关联单据','经手人','用途说明'],[
+ ['2026-12-24','食品','成犬粮','18','kg','喂养记录-1224','示例饲养员','A区犬舍日常喂养'],
+ ['2026-12-24','药品','消毒液','3.5','L','消杀记录-1224','示例饲养员','全区域消杀'],
+ ['2026-12-23','诊疗','绝育手术','2','例','转诊单-ZZ-023','示例动物医院甲','收容猫绝育'],
+ ['2026-12-23','人工','饲养/清洁岗','8','工时','出勤登记-1223','示例管理员','日常养护'],
+ ['2026-12-23','无害化','死亡动物处置','1','只','WH-2612-004','示例无害化中心','死亡犬处置']
+]))}
+${note('所有消耗与<b>数量变化台账、诊疗单、物资出入库单</b>互相关联，确保公示与补贴申请数据可追溯、可核查。')}`;
+
+PAGES['shelter-material']=()=>`
+${panel('收容中心物资库（统一采购与 TNR 下发）',filters([{label:'物资类型',ph:'全部'},{tag:'btn',label:'采购入库'},{tag:'btn',label:'下发医院'},{tag:'btn',label:'盘点'}]))}
+${kpi([['猫粮/犬粮库存','1,240 kg',''],['疫苗库存','210 支',''],['TNR芯片库存','480 枚',''],['待下发确认','2 批','','warn']])}
+${panel('实时库存与流向',table(['物资','规格/批号','期初','采购入库','下发医院','中心消耗','结余','状态'],[
+ ['狂犬疫苗','RB-2611-04','180','200','100','12','268',['正常','badge ok']],
+ ['TNR专用芯片','8800301-8800800','320','300','140','0','480',['正常','badge ok']],
+ ['麻醉剂','MA-2610-02','14','0','8','1','5',['低库存','badge err']],
+ ['成犬粮','25kg/袋','40','30','0','18','52',['正常','badge ok']]
+]))}
+${note('延续既有 TNR 定稿：<b>物料由收容中心/农业部门统一采购下发，医院确认接收后入库 TNR 专库</b>，医院诊疗消耗自动扣减，双端台账独立留存。')}`;
+
+PAGES['shelter-adoption']=()=>`
+${kpi([['大厅在架','24 只','TNR+收容'],['待线下审核','4 件','','warn'],['本月领养','9 只','','ok'],['打卡合格率','95%','']])}
+${panel('领养审核与回访管控',`
+<div class="tabs"><button class="tab active" data-tab="rev">线下审核登记</button><button class="tab" data-tab="checkin">月度打卡审核</button><button class="tab" data-tab="black">黑名单</button></div>
+<div class="tab-pane active" data-pane="rev">${table(['申请编号','宠物/来源','申请人','线下资质审核','承诺书/协议','领养状态','操作'],[
+ ['LY-2612-021','示例猫·奶糖 / 收容','陈**',['通过','badge ok'],['已签纸质件并登记','badge ok'],['待领出','badge warn'],['确认领出','link']],
+ ['LY-2612-020','示例猫·橘子 / TNR','刘**',['待审核','badge warn'],['待签','badge err'],['审核中','badge'],['审核','link']]
+])}</div>
+<div class="tab-pane" data-pane="checkin">${table(['领养人','宠物','应打卡月份','上传状态','审核结论'],[
+ ['陈**','示例猫·奶糖','2026-12',['已上传','badge ok'],['合格','badge ok']],
+ ['周**','示例犬·豆包','2026-12',['未上传','badge err'],['待催办','badge warn']]
+])}</div>
+<div class="tab-pane" data-pane="black">${table(['姓名(脱敏)','身份证(脱敏)','违规原因','处理','登记日期'],[
+ ['王**','4206**********1234','弃养/转赠','永久拦截领养申请','2026-11-12']
+])}</div>`)}
+${note('沿用 TNR 定稿：<b>取消线上预约与线上协议</b>，采用线下资质审核 + 纸质承诺书/协议存档 + 系统登记；领养人每月打卡，违规收回并纳入黑名单。')}`;
+/* ============ PART 3：TNR 捕捉点 + 宠物医院端 ============ */
+PAGES['capture-dashboard']=()=>`
+${kpi([['今日捕捉','6 只','2 个小区','acc'],['待转运','4 只','','warn'],['医院诊疗中','18 只',''],['待回收放归','5 只',''],['本月放归','96 只','','ok'],['物业签名待确认','2 单','','warn']])}
+${panel('捕捉点标准作业闭环',stepper([{n:'捕捉登记',m:'物业签名',goto:'capture-register'},{n:'转运医院',m:'指定医院',goto:'capture-transfer'},{n:'医院诊疗',m:'绝育/免疫/芯片',goto:'hospital-rx'},{n:'回收出院',m:'数量核对',goto:'capture-recycle'},{n:'原小区放归',m:'物业签名',goto:'capture-release'}],0))}
+${panel('我的作业任务',table(['任务单号','小区/物业','待办内容','动物数量','计划时间','状态','操作'],[
+ [['TNR-2612-018','示例小区A / 示例物业','捕捉登记已完成，待转运','6','2026-12-24',['待转运','badge']],['转运','link']],
+ [['TNR-2612-017','示例小区B / 示例物业','医院已出院，待回收放归','4','2026-12-24',['待回收','badge']],['回收','link']],
+ [['TNR-2612-016','示例小区C / 示例物业','放归物业签名待确认','3','2026-12-23',['待确认','badge']],['去签名','link']]
+]))}
+${note('延续 TNR 定稿原则：<b>无物业独立账号</b>，物业名称、交接人、定位、照片与电子签名全部内嵌在捕捉点与放归单中完成。')}`;
+
+PAGES['capture-register']=()=>`
+${panel('捕捉登记（含物业现场交接电子签名）',formGrid([
+ {label:'物业名称',req:true,ph:'示例物业管理有限公司'},
+ {label:'所在小区 / 详细地址',req:true,ph:'支持自动定位并手动修正'},
+ {label:'物业交接人姓名 / 电话',req:true,ph:'示例：周** / 138****0000'},
+ {label:'捕捉数量 / 诱捕笼编号',req:true,ph:'如：6只 / 笼A01-A06'},
+ {label:'批次整体合影 + 单只编号照片',type:'textarea',ph:'上传照片（演示占位）；系统自动批量生成宠物唯一编号',full:true},
+ {label:'物业电子签名',ph:'现场手写签名采集',full:true},
+ {label:'捕捉 operator / 备注',ph:'示例捕捉员、天气、投喂点说明',full:true}
+],'提交捕捉登记并生成台账'))}
+${panel('刚生成的捕捉记录',table(['捕捉单号','小区/物业','数量','动物编号','定位','物业签名','状态'],[
+ [['TNR-2612-018','示例小区A / 示例物业','6','TNR-2612-018-01 ~ 06','示例区·示例路','已签名',['在途','badge']]],
+ [['TNR-2612-019','示例小区E / 示例物业','2','TNR-2612-019-01 ~ 02','示例区·示例路','已签名',['在途','badge']]]
+]))}
+${note('提交后动物状态为<b>【在途】</b>，自动生成收容/捕捉台账与单据；如现场找到原主人，可直接走 <button class="link" data-goto="capture-owner">主人领回</button> 分支。')}`;
+
+PAGES['capture-owner']=()=>`
+${panel('在途动物 · 现场找到原主人',formGrid([
+ {label:'选择在途宠物编号',type:'select',opts:['TNR-2612-018-02','TNR-2612-019-01'],req:true},
+ {label:'主人姓名 / 身份证',req:true,ph:'实名登记（脱敏展示）'},
+ {label:'联系电话 / 住址',req:true},
+ {label:'主人电子签名',ph:'现场手写签名',full:true},
+ {label:'领回原因与现场照片',type:'textarea',ph:'如：自行跑出，已核对芯片/照片',full:true}
+],'确认领回并终止TNR流程'))}
+${panel('主人领回台账',table(['单号','宠物编号','主人','核对方式','电子签名','状态'],[
+ [['LH-2612-006','TNR-2612-014-03','赵**','照片+芯片核对','已签名',['已出库归档','badge ok']]]
+]))}
+${note('主人领回后该动物直接出库归档，<b>不再进入转运与绝育流程</b>；同时自动关联全局宠物主档案，可引导补办免疫与犬证。')}`;
+
+PAGES['capture-transfer']=()=>`
+${panel('转运至指定医院（支持一批拆分多院）',formGrid([
+ {label:'来源捕捉单',type:'select',opts:['TNR-2612-018（6只）'],req:true},
+ {label:'选择待转运动物编号',type:'textarea',ph:'多选：TNR-2612-018-01 ~ 06',full:true,req:true},
+ {label:'接收医院',type:'select',opts:['示例动物医院甲','示例动物医院乙','示例动物医院丙'],req:true},
+ {label:'转运人 / 车辆 / 交接时间',ph:'示例：捕捉员A / 车辆XY-01'},
+ {label:'交接照片与动物特征单',type:'textarea',ph:'照片、耳标、毛色特征',full:true},
+ {label:'转运交接双签',ph:'捕捉点与医院接收人电子签名',full:true}
+],'下发转运交接单'))}
+${panel('转运单与医院签收状态',table(['转运单号','来源小区','接收医院','数量','动物编号','状态','医院操作'],[
+ [['ZS-2612-021','示例小区A','示例动物医院甲','4','018-01~04',['待签收','badge']],['去签收','link']],
+ [['ZS-2612-020','示例小区A','示例动物医院乙','2','018-05~06',['已签收','badge ok']],['查看','link']],
+ [['ZS-2612-019','示例小区B','示例动物医院丙','2','017-01~02',['已驳回','badge err']],['修改重发','link']]
+]))}
+${note('医院可<b>确认签收 / 填写原因驳回</b>；驳回后捕捉点修改重发，签收后动物状态变为【待诊疗】，并自动通知医院隔离观察。')}`;
+
+PAGES['capture-recycle']=()=>`
+${panel('回收医院处置完的动物',formGrid([
+ {label:'选择出院单 / 医院',type:'select',opts:['示例动物医院甲 / TNR-2612-017（4只）','示例动物医院乙 / TNR-2612-016（3只）'],req:true},
+ {label:'回收数量与编号核对',ph:'系统对照出院单自动校验'},
+ {label:'回收人 / 车辆 / 时间',ph:''},
+ {label:'动物状态确认（康复/耳标/芯片）',type:'select',opts:['康复可放归','需继续观察','适合领养（转上架）','死亡（转无害化）']},
+ {label:'回收交接签名',ph:'医院与捕捉点双签',full:true}
+],'确认回收并生成回收台账'))}
+${panel('回收台账',table(['回收单号','医院','来源小区','数量','出院去向','核对结果','状态'],[
+ [['HS-2612-015','示例动物医院甲','示例小区B','4','原小区放归','数量特征一致',['已回收','badge ok']]],
+ [['HS-2612-014','示例动物医院乙','示例小区C','2','放归 / 1只上架','数量特征一致',['已回收','badge ok']]]
+]))}`;
+
+PAGES['capture-release']=()=>`
+${panel('原小区放归 + 物业交接签名',formGrid([
+ {label:'选择回收批次 / 原捕捉小区',type:'select',opts:['TNR-2612-017 / 示例小区B','TNR-2612-016 / 示例小区C'],req:true},
+ {label:'系统自动匹配',ph:'原捕捉点、物业名称、联系人、放归固定区域',full:true},
+ {label:'放归数量与编号核对',req:true,ph:'与捕捉登记数量、耳标（公左/母右）、芯片核对'},
+ {label:'放归时间 / 固定投喂点',ph:'按方案设置在隐蔽且远离人群区域'},
+ {label:'放归照片（单只+合影）',type:'textarea',ph:'上传照片',full:true},
+ {label:'物业交接确认与电子签名',ph:'物业核对数量与特征后签名',full:true}
+],'确认放归并闭环'))}
+${panel('放归闭环核对',table(['放归单号','原小区','捕捉数','放归数','领养数','无害化数','核算','物业签名','状态'],[
+ [['FG-2612-016','示例小区C','3','2','1','0','2+1+0=3 ✓','已签名',['已放归','badge ok']]],
+ [['FG-2612-015','示例小区B','4','4','0','0','4+0+0=4 ✓','已签名',['已放归','badge ok']]]
+]))}
+${note('系统自动核算<b>接收总数 − 领养数 − 无害化数 = 放归数</b>，不一致则阻止闭环并提示核查。')}`;
+
+PAGES['capture-ledger']=()=>`
+${panel('捕捉 / 转运 / 放归台账',`
+<div class="tabs"><button class="tab active" data-tab="cap">捕捉台账</button><button class="tab" data-tab="tr">转运台账</button><button class="tab" data-tab="rel">放归台账</button></div>
+<div class="tab-pane active" data-pane="cap">${table(['台账编号','小区/物业','捕捉数','编号范围','定位照片','物业签名','操作人','日期'],[
+ ['TZ-2612-018','示例小区A / 示例物业','6','018-01~06','已存','已签','示例捕捉员','2026-12-24'],
+ ['TZ-2612-017','示例小区B / 示例物业','4','017-01~04','已存','已签','示例捕捉员','2026-12-23']
+])}</div>
+<div class="tab-pane" data-pane="tr">${table(['转运单','捕捉单','接收医院','拆分数量','签收状态','驳回原因'],[
+ ['ZS-2612-021','TNR-2612-018','示例动物医院甲','4','待签收','—'],['ZS-2612-019','TNR-2612-017','示例动物医院丙','2','已驳回','笼具消杀证明待补']
+])}</div>
+<div class="tab-pane" data-pane="rel">${table(['放归单','原小区','放归数','物业签名','核算','日期'],[
+ ['FG-2612-016','示例小区C','2','已签','一致','2026-12-23'],['FG-2612-015','示例小区B','4','已签','一致','2026-12-22']
+])}</div>`,{right:'<button class="btn sec sm" data-toast="已导出捕捉放归台账（原型演示）">导出台账</button>'})}`;
+
+/* ---------- 宠物医院端 ---------- */
+PAGES['hospital-dashboard']=()=>`
+${kpi([['待接收TNR','4 只','','warn'],['待诊疗','11 只',''],['今日门诊','19 例',''],['待确认调拨物资','2 批','','warn'],['三库库存预警','2 项','麻醉剂/芯片','err'],['待上架领养','3 只','']])}
+<div class="grid2">
+${panel('业务分流总览',note('同一医院同时承担 <b>TNR 业务</b> 与 <b>正常宠主业务</b>：动物建档、诊疗单、处方、物资扣减均按业务类型与库位严格区分，禁止把 TNR 调拨药品用于正常门诊。'))}
+${panel('快捷待办',`<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn sm" data-goto="hospital-tnr">接收TNR转运</button><button class="btn sec sm" data-goto="hospital-archive">新动物建档</button>
+<button class="btn sec sm" data-goto="hospital-rx">开处方/诊疗单</button><button class="btn sec sm" data-goto="hospital-stock">三库库存</button>
+<button class="btn sec sm" data-goto="hospital-immunity">免疫证申请</button><button class="btn sec sm" data-goto="hospital-discharge">出院分流</button></div>`)}
+</div>
+${panel('今日工作台',table(['编号','业务类型','动物','当前环节','负责医师','待办'],[
+ [['TNR-2612-018-01','TNR','示例猫·A01','待接收/隔离','—','签收转运单']],
+ [['TNR-2612-017-02','TNR','示例猫·B02','术后观察','示例医师A','出院评估']],
+ [['PET-2611-032','正常宠主','示例犬·豆豆','免疫接种','示例医师A','提交免疫证申请']],
+ [['PET-2612-009','正常宠主','示例猫·团子','诊疗处方','示例医师B','扣减自采库库存']]
+]))}`;
+
+PAGES['hospital-qual']=()=>`
+${panel('医院基本信息与资质维护',formGrid([
+ {label:'机构名称',req:true,ph:'示例动物医院甲'},
+ {label:'统一社会信用代码',ph:''},
+ {label:'动物诊疗许可证号 / 有效期',req:true,ph:'动诊字-示例-001 / 2027-05-31'},
+ {label:'营业执照有效期',ph:''},
+ {label:'TNR合作单位协议编号',ph:'仅申请合作单位后开放 TNR 模块'},
+ {label:'免疫点备案编号',ph:'申请成为免疫点后开放免疫证申请'},
+ {label:'诊疗科目 / 隔离笼位数 / 消杀制度',type:'textarea',ph:'按TNR招募要求填写',full:true},
+ {label:'地址 / 所属区县 / 联系人',ph:''}
+],'保存并提交农业局审核'))}
+${panel('执业兽医与助理名册',table(['姓名','角色','执业兽医资格证号','注册有效期','授权项目','状态'],[
+ [['示例医师A','执业兽医','执兽-示例-1001','2027-06-30','绝育/麻醉/免疫/芯片',['有效','badge ok']]],
+ [['示例医师B','执业兽医','执兽-示例-1004','2027-01-15','绝育/免疫',['有效','badge ok']]],
+ [['示例助理C','兽医助理','—','—','辅助保定/护理',['有效','badge ok']]]
+]))}
+${note('医院资质、医师资格由<b>农业农村局审核</b>；资格过期或协议终止时，系统自动关闭 TNR 接诊与免疫证申请权限。')}`;
+
+PAGES['hospital-tnr']=()=>`
+${panel('接收 TNR 转运动物（签收 / 驳回）',filters([{label:'转运单',ph:'全部'},{tag:'btn',label:'批量签收'},{tag:'btn',label:'驳回并说明',cls:'err'}]))}
+${panel('待接收转运单',table(['转运单号','来源小区','发出捕捉点','数量','动物编号','交接照片','操作'],[
+ [['ZS-2612-021','示例小区A','示例捕捉点A','4','018-01~04','已上传',['签收 / 驳回','link']]],
+ [['ZS-2612-022','示例小区F','示例捕捉点B','3','022-01~03','已上传',['签收 / 驳回','link']]]
+]))}
+${panel('签收后自动进入入院隔离观察',stepper([{n:'签收核对',m:'数量/照片/特征'},{n:'隔离观察',m:'≥24小时'},{n:'人兽共患病检测',m:'健康筛查'},{n:'转建档诊疗',m:'一宠一档'}],1))}
+${note('签收后自动分配隔离笼位并生成<b>24小时隔离观察与传染病检测待办</b>；发现恶性传染病立即上报收容中心与农业防疫部门。')}`;
+
+PAGES['hospital-archive']=()=>`
+${panel('动物建档（区分 TNR / 正常宠主业务）',`
+<div class="tabs"><button class="tab active" data-tab="tnr">TNR 动物建档</button><button class="tab" data-tab="owner">宠主送诊建档</button></div>
+<div class="tab-pane active" data-pane="tnr">${formGrid([
+ {label:'关联转运单 / 宠物编号',type:'select',opts:['TNR-2612-018-01'],req:true},
+ {label:'物种 / 品种 / 性别 / 毛色',ph:'系统带出捕捉登记信息，可补录'},
+ {label:'耳标标记',type:'select',opts:['公猫左耳尖','母猫右耳尖','未标记']},
+ {label:'隔离观察结果',type:'select',opts:['通过','异常需复检','疑似传染病上报']},
+ {label:'术前照片 / 体重 / 体温',ph:''},
+ {label:'所属业务库',type:'select',opts:['TNR政府调拨库（只读可选）']},
+ {label:'备注',type:'textarea',ph:'',full:true}
+],'建档并进入检测诊断')}</div>
+<div class="tab-pane" data-pane="owner">${formGrid([
+ {label:'宠主姓名 / 身份证',req:true,ph:'实名登记，脱敏展示'},
+ {label:'联系电话 / 居住地址(街道)',req:true,ph:'用于派出所自动路由'},
+ {label:'宠物种类/品种/性别/年龄/毛色',req:true,ph:'禁养犬自动标注'},
+ {label:'人宠合照 / 居住证明',ph:'上传附件'},
+ {label:'芯片号（已有则扫码带入）',ph:'无芯片则后续植入'},
+ {label:'业务类型',type:'select',opts:['正常宠主业务（自采库/常规库）','收容中心转诊']},
+ {label:'免疫告知书双签',ph:'宠主签字 + 兽医签字',full:true}
+],'建档并生成全局档案号')}</div>`)}
+${note('两条建档入口最终汇入<b>同一张动物主档表</b>，用业务类型与来源单据区分，保证芯片扫码、免疫记录、办证查询完全一致。')}`;
+
+PAGES['hospital-diagnose']=()=>`
+${panel('检测与诊断（检查单 / 病历）',formGrid([
+ {label:'动物档案号',type:'select',opts:['TNR-2612-018-01','PET-2611-032'],req:true},
+ {label:'体温 / 判定',ph:'如 38.5℃ / 正常'},
+ {label:'体格检查（视诊/触诊/叩诊）',type:'textarea',ph:'',full:true},
+ {label:'常见病检查',ph:'猫瘟、猫鼻支、犬瘟、细小等'},
+ {label:'人兽共患病 / 传染病筛查',ph:'检测结果与样本编号'},
+ {label:'是否适合绝育/免疫',type:'select',opts:['适合','暂缓（附原因）','转无害化评估']},
+ {label:'诊断结论 / 医嘱',type:'textarea',ph:'执业兽医师填写',full:true},
+ {label:'执业兽医签名 / 执业证号',ph:'自动带出资格信息'}
+],'提交检查单并生成病历'))}
+${panel('病历与检查记录',table(['检查单号','动物编号','业务类型','体温','传染病筛查','结论','医师','状态'],[
+ [['JC-2612-031','TNR-2612-018-01','TNR','38.6℃','阴性','适合绝育','示例医师A',['已完成','badge ok']]],
+ [['JC-2612-030','PET-2611-032','正常宠主','38.4℃','未检','狂犬免疫','示例医师A',['已完成','badge ok']]]
+]))}`;
+
+PAGES['hospital-rx']=()=>`
+${panel('处方与诊疗单（一宠一处方 · 自动扣减对应库位库存）',formGrid([
+ {label:'动物档案号',type:'select',opts:['TNR-2612-018-01','PET-2612-009'],req:true},
+ {label:'业务类型 / 扣减库位',type:'select',opts:['TNR业务 → TNR政府调拨库','正常宠主业务 → 自采库','正常宠主业务 → 常规库'],req:true},
+ {label:'诊疗项目',type:'select',opts:['绝育手术','疫苗接种','驱虫护理','麻醉/镇痛','外用消毒','其他诊疗'],req:true},
+ {label:'药品 / 物资（带批次）',type:'select',opts:['狂犬疫苗 RB-2611-04','驱虫药 QC-2610-01','麻醉剂 MA-2610-02','消毒药 XD-2609-01']},
+ {label:'数量',ph:'自动校验库存'},
+ {label:'手术/接种日期',ph:''},
+ {label:'处方内容 / 用法用量',type:'textarea',ph:'一猫一处方，留存电子病历',full:true},
+ {label:'主刀/处方医师',ph:'校验执业资格与授权范围'}
+],'保存处方并扣减库存'))}
+${panel('处方与诊疗单列表',table(['单号','动物编号','业务类型','项目','扣减库位','物资/批次','医师','状态'],[
+ [['RX-2612-101','TNR-2612-018-01','TNR','绝育+驱虫+免疫','TNR调拨库','疫苗1/驱虫1/芯片1','示例医师A',['已完成','badge ok']]],
+ [['RX-2612-102','PET-2612-009','正常宠主','诊疗+用药','自采库','抗生素1/消毒1','示例医师B',['已完成','badge ok']]],
+ [['RX-2612-099','TNR-2612-015-01','TNR','镇痛','自采库(异常)','麻醉剂1','示例医师B',['待复核','badge err']]]
+]))}
+${note('<b>强约束：</b>TNR业务只能扣减 TNR 调拨库；正常宠主业务不得扣减 TNR 调拨库；跨库扣减会阻断并生成异常预警推送农业局。<b>已确认：麻醉剂无需双人双签</b>，按执业兽医处方与常规库存台账管理。','ok')}`;
+
+PAGES['hospital-chip']=()=>`
+${panel('芯片植入与唯一绑定',formGrid([
+ {label:'动物档案号',type:'select',opts:['TNR-2612-018-01','PET-2611-032'],req:true},
+ {label:'业务类型 / 芯片来源库',type:'select',opts:['TNR调拨库','自采库','常规库'],req:true},
+ {label:'选择芯片号（可用号段）',type:'select',opts:['XYCHIP-8800124','XYCHIP-8800125','XYCHIP-8800126'],req:true},
+ {label:'植入日期 / 部位',ph:'默认颈背部皮下'},
+ {label:'植入医师 / 扫码验证',ph:'植入后扫码复核'},
+ {label:'备注',type:'textarea',ph:'',full:true}
+],'植入绑定并扣减芯片库存'))}
+${panel('芯片绑定台账',table(['芯片号','动物档案号','业务类型','来源库','植入日期','医师','状态'],[
+ [['XYCHIP-8800121','PET-2611-032','正常宠主','自采库','2026-12-22','示例医师A',['已绑定','badge ok']]],
+ [['XYCHIP-8800123','TNR-2612-018-02','TNR','TNR调拨库','2026-12-23','示例医师A',['已绑定','badge ok']]]
+]))}
+${note('芯片号<b>永久唯一、不可复用、不可解绑</b>；扫码后所有授权端看到同一动物主档。')}`;
+
+PAGES['hospital-immunity']=()=>`
+${panel('免疫接种与电子免疫证即时发放（免疫点权限）',formGrid([
+ {label:'动物档案号',type:'select',opts:['PET-2611-032','TNR-2612-018-01'],req:true},
+ {label:'疫苗名称 / 生产厂家 / 供应商',ph:'自动带出批次信息'},
+ {label:'疫苗批号 / 有效期',ph:'扣减对应库位库存'},
+ {label:'接种日期 / 下次到期日',req:true},
+ {label:'免疫告知书签字',ph:'宠主签字（TNR由捕捉点/收容中心代签）+ 兽医签字'},
+ {label:'发证方式',type:'select',opts:['免疫点即时发放电子免疫证（自动备案同步公安）','仅记录免疫（TNR动物）'],req:true},
+ {label:'电子免疫证号',ph:'系统自动生成，无需纸质证拍照上传',full:true}
+],'完成接种并即时发放电子免疫证'))}
+${panel('免疫记录与备案同步',table(['档案号','宠物/主人','疫苗批号','接种日期','告知书','发证方式','同步公安','状态'],[
+ [['PET-2611-032','示例犬·豆豆 / 张**','RB-2611-04','2026-12-22','已双签','免疫点即时发证',['已同步','badge ok']],['已发证','badge ok']],
+ [['PET-2612-028','示例犬·小黑 / 王**','RB-2611-09','2026-12-20','已双签','免疫点即时发证',['已同步','badge ok']],['已发证','badge ok']]
+]))}
+${note('<b>已确认口径：</b>免疫点（市级批复创建）接种同时<b>直接发放电子免疫证</b>，自动备案并同步公安，<b>取消纸质免疫证拍照上传、取消逐件事前农业审核</b>；宠主 H5 随即获得法规答题与犬证申请资格，区级农业部门日常巡查抽检，到期前自动提醒续种与年审。','ok')}`;
+
+PAGES['hospital-discharge']=()=>`
+${panel('出院分流（TNR 与正常业务分岔）',formGrid([
+ {label:'动物档案号',type:'select',opts:['TNR-2612-018-01','PET-2612-009'],req:true},
+ {label:'业务类型',type:'select',opts:['TNR 动物','正常宠主动物','收容中心转诊'],req:true},
+ {label:'出院去向',type:'select',opts:['TNR转运回原捕捉点','推荐至领养大厅上架','死亡转无害化处理单','宠主领回','转收容中心'],req:true},
+ {label:'康复评估 / 术后恢复说明',type:'textarea',ph:'公猫3-5天/母猫5-7天恢复期核验',full:true},
+ {label:'交接单 / 领养资料 / 无害化单号',ph:'按去向自动生成对应单据',full:true}
+],'确认出院并生成分流单'))}
+${panel('出院分流台账',table(['动物编号','业务类型','出院去向','关联单据','交接方','状态'],[
+ [['TNR-2612-017-01','TNR','原捕捉点放归','FG-2612-015','示例捕捉点A',['已出院','badge ok']]],
+ [['TNR-2612-016-03','TNR','领养大厅上架','AdoptionHall-036','收容中心',['已上架','badge info']]],
+ [['TNR-2612-015-02','TNR','死亡无害化','WH-2612-003','示例无害化中心',['已处置','badge err']]],
+ [['PET-2612-009','正常宠主','宠主领回','LH-2612-018','宠主本人',['已出院','badge ok']]]
+]))}
+${note('TNR治愈适养动物由医院完善照片与简介，汇聚<b>全市统一领养大厅</b>；死亡动物开具无害化处理单，尸体交收容中心备案。')}`;
+
+PAGES['hospital-stock']=()=>`
+${kpi([['自采库 SKU','18 项',''],['TNR调拨库','6 项',''],['常规业务库','9 项',''],['低库存预警','2 项','','err']])}
+${panel('物资三库分账（物理隔离，禁止混用）',`
+<div class="tabs"><button class="tab active" data-tab="s1">① 医院自采库</button><button class="tab" data-tab="s2">② TNR政府调拨库</button><button class="tab" data-tab="s3">③ 常规业务库</button><button class="tab" data-tab="s4">入库/异动</button></div>
+<div class="tab-pane active" data-pane="s1">${table(['物资','批号','入库','诊疗消耗','盘盈/亏','结余','来源'],[
+ ['麻醉剂','MA-2609-01','20','14','0','6','医院自采'],['抗生素','KS-2610-03','60','32','-1','27','医院自采']
+])}</div>
+<div class="tab-pane" data-pane="s2">${table(['物资','批号/号段','调拨单','接收','TNR消耗','结余','状态'],[
+ ['狂犬疫苗','RB-2611-04','DB-2612-011','100','68','32',['正常','badge ok']],
+ ['TNR芯片','8800101-8800200','DB-2612-010','100','74','26',['正常','badge ok']],
+ ['麻醉剂','MA-2610-02','DB-2612-009','20','18','2',['低库存','badge err']]
+])}</div>
+<div class="tab-pane" data-pane="s3">${table(['物资','批号','入库','门诊消耗','结余','备注'],[
+ ['狂犬疫苗(零售业务)','RB-2611-07','40','21','19','不得与TNR调拨库混扣'],['芯片','8800901-8800950','50','34','16','']
+])}</div>
+<div class="tab-pane" data-pane="s4">${formGrid([
+ {label:'操作类型',type:'select',opts:['TNR调拨接收确认','自采入库','过期/破损报备','盘亏异动','退回上级']},
+ {label:'库位',type:'select',opts:['自采库','TNR调拨库','常规库'],req:true},
+ {label:'物资/批号/数量',ph:''},
+ {label:'原因说明与照片',type:'textarea',ph:'异动必填',full:true}
+],'提交库存异动单')}</div>`,{right:'<button class="btn sec sm" data-toast="已提交调拨接收确认">确认调拨接收</button>'})}`;
+
+PAGES['hospital-ledger']=()=>`
+${panel('医院诊疗单与物资台账',`
+<div class="tabs"><button class="tab active" data-tab="rx">诊疗单/处方</button><button class="tab" data-tab="st">物资收支明细</button><button class="tab" data-tab="im">免疫记录</button></div>
+<div class="tab-pane active" data-pane="rx">${table(['单号','业务类型','动物编号','项目','医师','物资扣减','日期'],[
+ ['RX-2612-101','TNR','TNR-2612-018-01','绝育+免疫+驱虫','示例医师A','TNR库:疫苗1/驱虫1/芯片1','2026-12-24'],
+ ['RX-2612-102','正常宠主','PET-2612-009','诊疗','示例医师B','自采库:抗生素1','2026-12-24']
+])}</div>
+<div class="tab-pane" data-pane="st">${table(['流水号','库位','物资','方向','数量','关联单据','结余'],[
+ ['KC-2612-088','TNR调拨库','狂犬疫苗','调拨入库','+100','DB-2612-011','32'],
+ ['KC-2612-087','TNR调拨库','狂犬疫苗','诊疗扣减','-1','RX-2612-101','33'],
+ ['KC-2612-086','自采库','抗生素','诊疗扣减','-1','RX-2612-102','27']
+])}</div>
+<div class="tab-pane" data-pane="im">${table(['动物编号','业务类型','疫苗批号','接种日期','免疫证申请','审核状态'],[
+ ['PET-2611-032','正常宠主','RB-2611-04','2026-12-22','即时发证',['已同步公安','badge ok']],
+ ['TNR-2612-018-01','TNR','RB-2611-04','2026-12-24','TNR免疫记录',['已记录','badge ok']]
+])}</div>`,{right:'<button class="btn sec sm" data-toast="已导出医院台账（原型演示）">导出台账</button>'})}`;
+/* ============ PART 4：宠物主 H5 + 城管/公众协同 ============ */
+PAGES['owner-home']=()=>`
+<div class="h5-title">你好，示例宠主 👋</div>
+<div class="h5-card" style="background:var(--accent-primary);color:#fff;border:0">
+<div style="font-size:12px;opacity:.85">我的宠物</div><div style="font-size:20px;font-weight:700;margin:4px 0">示例犬 · 豆豆</div>
+<div style="font-size:11px;opacity:.9">芯片 XYCHIP-8800121 · 免疫证有效 · 犬证待年审</div>
+<div class="progress" style="background:rgba(255,255,255,.25);border:0"><i style="width:72%;background:#F4E6C8"></i></div>
+<div style="font-size:10px;opacity:.9">办证进度：已通过派出所核查，待分局发证</div>
+</div>
+<div class="h5-card"><h4>我的待办</h4>
+<div class="h5-mini" style="line-height:2">
+• <button class="link" data-goto="owner-exam">法规学习与答题</button>（合格后可申请犬证）<br>
+• <button class="link" data-goto="owner-annual">犬证年度复核</button>（距到期 28 天）<br>
+• <button class="link" data-goto="owner-adoption">领养月度打卡</button>（本月待上传）
+</div></div>
+<div class="h5-card"><h4>常用服务</h4><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px">
+<button class="btn sm" data-goto="owner-declare">宠物申报</button><button class="btn sec sm" data-goto="owner-pets">宠物档案</button>
+<button class="btn sec sm" data-goto="owner-lost">发布丢失</button><button class="btn sec sm" data-goto="owner-hall">领养大厅</button>
+</div></div>
+<div class="h5-card"><h4>公告与常识</h4><div class="h5-mini">《襄阳市养犬管理条例》解读 · 狂犬病免疫提醒 · 文明养犬倡议</div></div>`;
+
+PAGES['owner-declare']=()=>`
+<div class="h5-title">宠物申报</div>
+<div class="h5-card">${formGrid([
+ {label:'宠主姓名 / 身份证',req:true,ph:'实名填写'},
+ {label:'联系电话 / 居住地址',req:true,ph:'精确到街道、小区，用于匹配派出所'},
+ {label:'宠物种类 / 品种',type:'select',opts:['犬','猫','其他需免疫宠物'],req:true},
+ {label:'性别 / 年龄 / 毛色',ph:''},
+ {label:'人宠合照 / 居住证明',ph:'上传图片（演示占位）',full:true},
+ {label:'禁养犬提示',type:'select',opts:['非禁养犬种','涉及禁养犬种（系统拦截）']},
+ {label:'已有芯片号 / 免疫情况',ph:'无则到宠物医院补录'}
+],'提交申报并生成档案')}</div>
+<div class="note">申报后到<b>宠物医院</b>接种狂犬疫苗、植入芯片并办理免疫证；医院也可代为申报。</div>`;
+
+PAGES['owner-pets']=()=>`
+<div class="h5-title">我的宠物档案</div>
+<div class="h5-card"><h4>示例犬 · 豆豆 <span class="badge ok">在册</span></h4>
+<div class="h5-mini" style="line-height:1.9">档案号 PET-2611-032｜芯片 XYCHIP-8800121<br>柯基 / 公 / 2岁 / 示例区·示例街道A</div>
+<div class="progress"><i style="width:85%"></i></div>
+<div class="h5-mini">免疫证：有效（2027-12-22到期）｜犬证：待分局发证</div></div>
+<div class="h5-card"><h4>免疫与诊疗记录</h4>
+<div style="margin-top:6px">${table(['日期','机构','项目/诊断','医师'],[
+ ['2026-12-22','示例动物医院甲','狂犬免疫+芯片','示例医师A'],['2026-06-15','示例动物医院甲','体内外驱虫','示例医师B']
+])}</div></div>
+<div class="h5-card"><h4>办证进度</h4>${stepper([{n:'申报'},{n:'免疫证'},{n:'答题'},{n:'派出所'},{n:'分局发证'}],3)}</div>
+<div class="h5-card"><button class="btn sec sm" data-goto="owner-annual">年度复核</button> <button class="btn sec sm" data-goto="owner-lost">发布走失</button></div>`;
+
+PAGES['owner-exam']=()=>`
+<div class="h5-title">法规学习与线上答题</div>
+<div class="h5-card"><h4>学习内容</h4><div class="h5-mini" style="line-height:1.9">《动物防疫法》·《治安处罚法》·《湖北省动物防疫条例》·《襄阳市养犬管理条例》</div>
+<div class="progress"><i style="width:60%"></i></div><div class="h5-mini">学习进度 60% · 共 10 题，80 分合格</div></div>
+<div class="h5-card"><h4>模拟题 1 / 10</h4>
+<div style="font-size:12px;margin:8px 0">携带犬只出户时，应当采取哪项措施？</div>
+<div style="display:grid;gap:6px"><button class="btn sec sm" data-toast="已选择 A">A. 佩戴犬牌并采取系犬绳等措施</button><button class="btn sec sm" data-toast="已选择 B">B. 无需约束</button><button class="btn sec sm" data-toast="已选择 C">C. 仅在夜间约束</button></div>
+<div style="margin-top:10px"><button class="btn sm" data-toast="答题合格，已取得犬证申请资格（原型演示）">提交答卷并申请办证资格</button></div></div>
+${note('答题合格后获得<b>犬证申请资格</b>；积分扣完后需重新学习考试恢复资格。')}`;
+
+PAGES['owner-license']=()=>`
+<div class="h5-title">申请办理犬证</div>
+<div class="h5-card"><h4>地址 → 派出所自动匹配</h4>
+<div class="h5-mini" style="line-height:1.9">创建宠物主地址时选择<b>区县 → 街道</b>，街道与派出所完整一一对应，系统自动分派核查派出所，无需跨街道手工路由。</div>
+<div style="margin-top:6px"><select class="input" style="width:100%"><option>示例区A / 示例街道A → 示例街道A派出所</option><option>示例区A / 示例街道B → 示例街道B派出所</option><option>示例区B / 示例街道C → 示例街道C派出所</option></select></div></div>
+<div class="h5-card"><h4>前置条件校验</h4>
+<div class="h5-mini" style="line-height:2">
+${badge('已通过')} 有效免疫证：IM-2612-0079<br>
+${badge('已通过')} 法规答题合格：92分<br>
+${badge('已通过')} 非禁养犬种<br>
+${badge('一一对应')} 选择街道「示例街道A」→ 自动匹配「示例街道A派出所」
+</div></div>
+<div class="h5-card">${formGrid([
+ {label:'犬主姓名 / 身份证',req:true,ph:'自动带出申报信息'},
+ {label:'居住地址（街道/小区）',req:true,ph:'决定核查派出所'},
+ {label:'犬只档案 / 芯片号',ph:'扫码或自动带出'},
+ {label:'犬牌领取方式',type:'select',opts:['派出所领取','邮寄（待确认）']},
+ {label:'补充材料说明',type:'textarea',ph:'',full:true}
+],'提交办证申请')}</div>
+<div class="h5-card"><h4>办证进度</h4>${stepper([{n:'提交申请'},{n:'免疫核验'},{n:'派出所核查'},{n:'分局发证'}],2)}</div>`;
+
+PAGES['owner-annual']=()=>`
+<div class="h5-title">犬证年度复核</div>
+<div class="h5-card"><h4>示例犬 · 豆豆</h4><div class="h5-mini" style="line-height:1.9">犬证号 XY-QZ-2026-001206｜到期日 2027-12-22<br>狂犬疫苗到期前 30 天提醒续种并同步年审</div></div>
+<div class="h5-card">${formGrid([
+ {label:'本年度狂犬免疫是否完成',type:'select',opts:['已完成（医院已上传）','尚未接种 → 去预约医院']},
+ {label:'住址/联系方式是否变更',type:'select',opts:['无变更','有变更（提交变更申请）']},
+ {label:'犬只状态',type:'select',opts:['在养','走失','已转让/死亡（申请注销）']},
+ {label:'补充说明',type:'textarea',ph:'',full:true}
+],'提交年度复核')}</div>
+<div class="h5-card"><button class="btn sec sm" data-toast="已跳转医院免疫记录">查看免疫记录</button> <button class="btn ghost sm" data-toast="已提交变更/注销申请">变更或注销</button></div>`;
+
+PAGES['owner-lost']=()=>`
+<div class="h5-title">丢失发布 / 招领</div>
+<div class="h5-card">${formGrid([
+ {label:'类型',type:'select',opts:['发布宠物丢失','查看招领信息']},
+ {label:'宠物名称 / 特征 / 芯片号',req:true,ph:''},
+ {label:'走失地点 / 时间',req:true},
+ {label:'联系电话（脱敏公开）',ph:'用于归还联系'},
+ {label:'照片与悬赏/备注',type:'textarea',ph:'',full:true}
+],'发布丢失信息')}</div>
+<div class="h5-card"><h4>系统自动比对结果</h4><div class="h5-mini">已与<b>收容中心进站档案、TNR 在途动物</b>比对：发现 1 条疑似匹配（示例收容中心·示例街道B）。</div>
+<div style="margin-top:8px"><button class="btn sm" data-goto="city-lost">查看比对详情</button></div></div>`;
+
+PAGES['owner-hall']=()=>`
+<div class="h5-title">全市领养大厅</div>
+<div class="h5-card"><div class="filterbar" style="margin:0"><input class="input" placeholder="搜索品种/区县" style="width:100%"></div>
+<div style="margin-top:8px;display:flex;gap:6px"><span class="tag green">TNR上架</span><span class="tag blue">收容上架</span><span class="tag orange">已绝育</span><span class="tag">已免疫</span></div></div>
+${[['示例猫 · 奶糖','TNR上架 / 示例区 / 已绝育·已免疫·已植芯','示例动物医院甲'],['示例猫 · 橘子','TNR上架 / 示例区 / 亲人温和，适合家养','示例动物医院乙'],['示例犬 · 豆包','收容中心上架 / 示例区 / 已免疫待领养','示例康茁收容中心']].map(p=>'<div class="h5-card"><h4>'+p[0]+'</h4><div class="h5-mini">'+p[1]+'<br>所属：'+p[2]+'</div><div style="margin-top:8px"><button class="btn sm" data-toast="已打开宠物详情与线下领养流程">查看详情 / 领养流程</button></div></div>').join('')}
+<div class="note">按 TNR 定稿：<b>无线上预约、无线上协议</b>；线下联系医院/收容中心，线下资质审核与签承诺书，审核通过后开通领养人端口。</div>`;
+
+PAGES['owner-adoption']=()=>`
+<div class="h5-title">我的领养与打卡</div>
+<div class="h5-card"><h4>示例猫 · 奶糖 <span class="badge ok">已领养</span></h4><div class="h5-mini" style="line-height:1.9">来源：收容中心｜领养日期：2026-11-20<br>全生命周期档案可查：收容 → 免疫 → 绝育 → 芯片 → 领养</div></div>
+<div class="h5-card">${formGrid([
+ {label:'打卡月份',type:'select',opts:['2026-12']},
+ {label:'近况照片',ph:'上传（演示占位）',full:true},
+ {label:'近况说明',type:'textarea',ph:'健康、喂养、居住环境',full:true}
+],'提交月度回访打卡')}</div>
+<div class="h5-card"><h4>打卡记录</h4>${table(['月份','提交','审核'],[['2026-11','已提交',['合格','badge ok']],['2026-12','待提交',['待打卡','badge warn']]])}</div>
+${note('弃养、转赠或连续打卡不合格，收容中心可收回动物并将领养人纳入黑名单。')}`;
+
+/* ---------- 城管 / 公众协同端 ---------- */
+PAGES['city-dashboard']=()=>`
+${kpi([['辖区犬只查询','1,206 只',''],['本月随手拍','46 件','','warn'],['待派单','12 件',''],['收容送交记录','18 次','']])}
+<div class="grid2">
+${panel('城管职责入口',`<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-goto="city-scan">芯片/犬牌扫码</button><button class="btn sec sm" data-goto="city-report">违规随手拍</button><button class="btn sec sm" data-goto="city-lost">走失比对</button><button class="btn sec sm" data-goto="shelter-intake">送交流浪动物登记</button></div>
+<div style="margin-top:12px">${note('城管可凭手机号、芯片号、档案号查询犬只免疫登记情况，对违规行为进行处理登记，并可将捕捉的流浪猫狗送交收容中心。')}</div>`)}
+${panel('本月举报类型分布',barChart([['未牵绳','18',78],['未办犬证','12',52],['未清理粪便','9',39],['流浪动物上报','7',30]]))}
+</div>`;
+
+PAGES['city-scan']=()=>`
+${panel('芯片 / 犬牌二维码通用查询',`<div class="filterbar"><input class="input" style="width:320px" placeholder="扫描芯片或犬牌二维码，如 XYCHIP-8800121"><button class="btn" data-toast="已查询到脱敏结果（原型演示）">查询</button></div>`)}
+${panel('公众端脱敏查询结果',`
+<div class="kv">${[['动物档案号','PET-2611-032'],['宠物','示例犬·豆豆 / 柯基'],['免疫状态',['有效 · 至2027-12-22','badge ok']],['养犬证状态',['有效 · XY-QZ-2026-001206','badge ok']],['芯片绑定',['已绑定','badge ok']],['失主联系方式','138****0000（仅扫码人可见脱敏号）']].map(k=>'<div class="kv-item"><div class="k">'+k[0]+'</div><div class="v">'+(Array.isArray(k[1])?badge(k[1][0]):k[1])+'</div></div>').join('')}</div>
+<div style="margin-top:12px;display:flex;gap:8px"><button class="btn sm" data-toast="已发起走失联系/归还登记">联系失主/归还</button><button class="btn sec sm" data-goto="city-report">举报违规</button></div>`)}
+${note('公安/城管执法端可见完整信息；社区、物业与公众端仅展示脱敏字段，保护宠主个人信息。')}`;
+
+PAGES['city-report']=()=>`
+${panel('违法违规随手拍与流浪动物上报',formGrid([
+ {label:'上报类型',type:'select',opts:['未牵绳/不文明养犬','未办理犬证','未及时清理粪便','禁养犬','发现流浪猫狗需捕捉','疑似患病/伤人动物'],req:true},
+ {label:'发现地点 / 所属街道',req:true,ph:'自动定位或手填'},
+ {label:'芯片号 / 犬牌号 / 手机号（可选）',ph:'便于快速匹配档案'},
+ {label:'现场照片 / 视频',type:'textarea',ph:'上传附件（演示占位）',full:true},
+ {label:'情况说明',type:'textarea',ph:'',full:true},
+ {label:'派单去向',type:'select',opts:['辖区派出所（执法）','收容中心（捕捉收容）','农业农村局（疫病）'],req:true}
+],'提交举报并自动派单'))}
+${panel('随手拍处置台账',table(['编号','类型','地点/街道','派单单位','处理状态','结果'],[
+ ['SP-2612-046','未牵绳','示例街道A','示例街道A派出所',['待核实','badge']],['—'],
+ ['SP-2612-045','流浪猫需捕捉','示例小区B','示例收容中心',['已派单','badge info']],['待捕捉'],
+ ['SP-2612-044','未办犬证','示例街道C','示例街道C派出所',['已处理','badge ok']],['补办中']
+]))}`;
+
+PAGES['city-lost']=()=>`
+${panel('走失寻找与收容比对',filters([{label:'芯片/特征',ph:'输入检索'},{tag:'btn',label:'新增走失/招领'}]))}
+${panel('比对结果',table(['编号','来源','宠物特征','位置/时间','疑似匹配','操作'],[
+ [['LOST-2612-05','市民H5走失','示例犬·豆豆 / XYCHIP-8800121','示例小区A / 12-20',['SY-2612-085 收容在库','badge warn']],['通知认领','link']],
+ [['FOUND-2612-03','收容中心招领','示例犬·小黄 / 无芯片','示例街道B / 12-22',['暂无','badge info']],['发布公示','link']]
+]))}
+${note('走失信息由宠物主 H5 发布，自动与<b>收容中心进站、TNR 在途与放归记录、公安犬证档案</b>交叉比对。')}`;
+
+PAGES['city-community']=()=>`
+${panel('乡镇 / 街道 / 社区 / 物业查询服务',`<div class="filterbar"><input class="input" style="width:280px" placeholder="手机号 / 芯片号 / 档案号"><button class="btn" data-toast="已查询到脱敏登记信息">查询免疫与办证登记</button></div>`)}
+${panel('查询说明与权限',table(['查询主体','可查字段','不可见字段'],[
+ ['社区/街道','免疫登记状态、犬证状态、是否禁养犬','身份证号、详细住址、处罚详情'],
+ ['小区物业','本小区犬只免疫/办证标识、TNR放归记录','宠主身份与联系方式'],
+ ['公众市民','扫码脱敏结果、领养大厅、公示报表','他人档案隐私信息']
+]))}
+${note('查询接口同时服务 TNR 捕捉/放归环节的<b>物业交接核对</b>，物业无需单独账号即可在交接单中完成电子签名。')}`;
+
+/* ---------- 页面副标题 ---------- */
+PAGES['overview-home_sub']='用于与各业务部门共创演示：点击任意业务端、流程节点或表单按钮即可跳转，全部为示例数据。';
+PAGES['overview-baseline_sub']='2026-12-24 已确认锁定的 5 项核心口径，以及由此带来的流程变更与剩余 7 项待确认问题。';
+PAGES['overview-flow_sub']='把 TNR、收容、办证三条业务流放在同一张图上，看清芯片、物资、领养、无害化四个交叉点。';
+PAGES['overview-architecture_sub']='统一主数据底座 + 分域业务能力 + 多端协同；面向单人 AI 开发的务实选型与权限矩阵。';
+PAGES['overview-plan_sub']='建议启动顺序：边界锁定 → 原型共创 → 主数据底座 → TNR/收容迁移 → 免疫办证联动 → 公示试点。';
+PAGES['overview-ledger_sub']='所有统计均为业务量与实物/成本消耗台账，不含任何财务收支功能。';
+PAGES['agri-dashboard_sub']='市级可看全市 TNR、免疫、犬证进展与机构物资；区级按行政区划自动收敛数据范围。';
+PAGES['agri-tnr_sub']='从捕捉、转运、诊疗到放归/领养/无害化的全过程穿透式监管与单据下钻。';
+PAGES['agri-immunity_sub']='免疫点接种同时即时发放电子免疫证并自动备案同步公安；市级管资质创建，区级日常巡查抽查，无需纸质件拍照。';
+PAGES['agri-disease_sub']='按 TNR 实施方案开展回捕采样、疫病监测与烈性传染病上报处置。';
+PAGES['agri-org_sub']='免疫点与 TNR 合作医院由市级审核批复创建、区级日常巡查管理；收容所全市仅一家，市级直属。';
+PAGES['agri-vet_sub']='执业兽医资格证、注册机构、手术与麻醉授权范围、有效期预警。';
+PAGES['agri-hospital_sub']='抽查医院电子病历、一宠一处方、诊疗单与物资扣减一致性，异常自动预警。';
+PAGES['agri-material_sub']='政府发放药品、疫苗、消毒药、麻醉剂与芯片的采购、调拨、消耗、库存全链路追溯。';
+PAGES['agri-shelter_sub']='监管收容中心在库数量变化、养护诊疗、出库处置与成本消耗台账。';
+PAGES['agri-report_sub']='年度公示、全量导出 Excel（业务量+成本消耗台账，脱敏），不含任何财务收支。';
+PAGES['police-dashboard_sub']='市公安局管理、区县分局发证、派出所一级核查，按住所街道自动分派。';
+PAGES['police-station_sub']='按犬主住所所在街道自动派单，核验免疫证、犬种、身份住址与芯片一致性。';
+PAGES['police-branch_sub']='复核派出所核查结论，核发电子养犬证与犬牌二维码，办理变更、注销与年审。';
+PAGES['police-city_sub']='禁养犬目录、办证规则、执法积分规则、区县考核与警务通协同。';
+PAGES['police-scan_sub']='通过芯片或犬牌二维码一码查看免疫、犬证、违规、走失与收容/TNR来源。';
+PAGES['police-score_sub']='违规处罚记入犬只档案并扣减积分，扣完后犬证冻结、强制收容与重考资格管理。';
+PAGES['police-lost_sub']='市民走失信息与收容中心在库/招领记录自动比对，协助失主认领。';
+PAGES['shelter-dashboard_sub']='收容中心统一接收区县城管、公安、农业送交的流浪猫狗，管理在库与成本台账。';
+PAGES['shelter-intake_sub']='记录送交单位、原因、发现地点、照片与芯片，生成唯一档案与送交回执。';
+PAGES['shelter-care_sub']='日常喂养、消杀、巡检与健康异常登记，自动汇入食品与药品消耗台账。';
+PAGES['shelter-medical_sub']='站内或转合作医院实施驱虫、免疫、绝育与诊疗，扣减对应物资库存。';
+PAGES['shelter-out_sub']='认领、领养、放归、死亡无害化处置出库，绑定交接签名与单据。';
+PAGES['shelter-ledger_sub']='日结/月结自动核算：期初 + 进库 − 认领 − 领养 − 放归 − 死亡/无害化 = 期末。';
+PAGES['shelter-cost_sub']='食品、药品、诊疗、人工、运输与无害化成本消耗台账，供公示与财政补贴申请。';
+PAGES['shelter-material_sub']='收容中心统一采购、库存管理与向合作医院调拨下发 TNR 物资。';
+PAGES['shelter-adoption_sub']='线下资质审核登记、承诺书与协议存档、月度打卡审核、违规收回与黑名单。';
+PAGES['capture-dashboard_sub']='TNR 捕捉点现场作业：捕捉登记 → 转运医院 → 回收 → 原小区放归，全程物业交接签名。';
+PAGES['capture-register_sub']='小区物业信息、定位、照片、批量编号与物业手机电子签名一次完成，无物业独立账号。';
+PAGES['capture-owner_sub']='在途动物现场找到原主人时录入身份并电子签字，当场出库归档。';
+PAGES['capture-transfer_sub']='支持一批动物拆分转运至多家指定医院，医院签收或驳回重发。';
+PAGES['capture-recycle_sub']='医院处置完成后按出院单核对回收动物，进入放归或领养上架环节。';
+PAGES['capture-release_sub']='自动匹配原捕捉小区与物业，核对数量特征、耳标与芯片后完成放归双签。';
+PAGES['capture-ledger_sub']='捕捉、转运、放归三类台账与单据打印导出，供农业防疫部门核查。';
+PAGES['hospital-dashboard_sub']='同一医院承载 TNR 与正常门诊，建档、诊疗、处方与库存按业务类型分流。';
+PAGES['hospital-qual_sub']='维护医院基本信息、诊疗许可、TNR合作协议、免疫点资质与执业兽医名册。';
+PAGES['hospital-tnr_sub']='签收或驳回收容中心/TNR捕捉点转运单，签收后进入24小时隔离与传染病检测。';
+PAGES['hospital-archive_sub']='TNR 动物与宠主送诊动物分别建档，最终汇入统一动物主档与芯片体系。';
+PAGES['hospital-diagnose_sub']='体格检查、传染病筛查、诊断结论与医嘱，由具备资格的执业兽医签署。';
+PAGES['hospital-rx_sub']='一宠一处方，诊疗单关联库位与批次自动扣减库存，严禁跨库混扣。';
+PAGES['hospital-chip_sub']='选择可用芯片号绑定动物档案，标记永久不可复用并扣减对应库位库存。';
+PAGES['hospital-immunity_sub']='狂犬疫苗接种、告知书双签，免疫点即时发放电子免疫证并自动备案同步公安；取消纸质件拍照上传。';
+PAGES['hospital-discharge_sub']='TNR 回原捕捉点 / 领养大厅上架 / 无害化处置单；正常业务宠主领回。';
+PAGES['hospital-stock_sub']='自采库、TNR政府调拨库、常规业务库三库物理隔离，独立台账与异动报备。';
+PAGES['hospital-ledger_sub']='诊疗单、处方、库存流水与免疫记录统一查询导出，接受农业局抽查。';
+PAGES['owner-home_sub']='市民 H5 首页：我的宠物、办证进度、待办、丢失招领与领养服务入口。';
+PAGES['owner-declare_sub']='上传身份证、居住证明与宠物基本信息；宠物医院也可代为申报建档。';
+PAGES['owner-pets_sub']='查看自家宠物免疫、诊疗、芯片、犬证状态与办证全流程进度。';
+PAGES['owner-exam_sub']='学习《动物防疫法》《襄阳市养犬管理条例》等并线上答题，合格后取得办证资格。';
+PAGES['owner-license_sub']='凭有效免疫证与答题合格记录申请犬证，系统按住所街道自动匹配核查派出所。';
+PAGES['owner-annual_sub']='狂犬疫苗到期提醒续种，同步进行犬证年度复核、变更与注销。';
+PAGES['owner-lost_sub']='发布宠物丢失信息，系统自动与收容中心及 TNR 在库动物比对。';
+PAGES['owner-hall_sub']='全市 TNR 与收容站适养宠物统一展示，标明来源，线下审核领养。';
+PAGES['owner-adoption_sub']='查看已领养宠物全生命周期档案，按月上传照片打卡接受回访。';
+PAGES['city-dashboard_sub']='城管部门核查辖区犬只、处理违规随手拍，并将捕捉流浪动物送交收容中心。';
+PAGES['city-scan_sub']='城管、社区、物业与公众通过芯片或犬牌二维码快速查询脱敏登记信息。';
+PAGES['city-report_sub']='市民与城管上传违规随手拍及流浪动物上报，系统自动派单至派出所/收容中心。';
+PAGES['city-lost_sub']='走失信息发布与收容/送交档案智能比对，协助尽快找到失主。';
+PAGES['city-community_sub']='面向乡镇、办事处、社区、物业的免疫与办证登记查询服务。';
+
+/* ---------- 渲染引擎 ---------- */
+let state={role:'overview',page:'overview-home',level:''};
+function goto(role,page){
+  if(role){state.role=role;state.level=ROLES.find(r=>r.id===role)?.levels?.[0]||'';}
+  if(page&&PAGE_MAP[page]){state.page=page;state.role=PAGE_MAP[page].role;}
+  render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function render(){
+  const role=ROLES.find(r=>r.id===state.role)||ROLES[0];
+  const meta=PAGE_MAP[state.page]||PAGE_MAP[role.groups[0].items[0].id];
+  const pageFn=PAGES[state.page];
+  const content=pageFn?pageFn():'<div class="note">此页面原型待补充。</div>';
+  const sidebar='<aside class="sidebar"><div class="sidebar-head"><div class="sh-title">'+esc(role.name)+'</div><div class="sh-sub">'+esc(role.id==='overview'?'评审引导与方案说明':'点击菜单切换功能页面')+'</div>'+(role.levels.length?'<div class="level-switch">'+role.levels.map(l=>'<button class="level-btn '+(state.level===l?'active':'')+'" data-level="'+esc(l)+'">'+esc(l)+'</button>').join('')+'</div>':'')+'</div>'+role.groups.map(g=>'<div class="nav-group"><div class="nav-group-label">'+esc(g.label)+'</div>'+g.items.map(i=>'<div class="nav-item '+(state.page===i.id?'active':'')+'" data-nav="'+i.id+'">'+ic(i.icon)+'<span>'+esc(i.label)+'</span></div>').join('')+'</div>').join('')+'</aside>';
+  let mainHtml;
+  if(role.h5){
+    const h5nav=[{id:'owner-home',l:'首页',i:'home'},{id:'owner-pets',l:'我的宠物',i:'heart'},{id:'owner-hall',l:'领养大厅',i:'grid'},{id:'owner-license',l:'办证',i:'shield'},{id:'owner-exam',l:'答题',i:'check'}];
+    mainHtml='<div class="main h5-mode"><div class="h5-shell"><div class="h5-top"><span>襄阳市伴侣动物服务 · 市民H5</span><span>示例身份：李**</span></div><div class="h5-body">'+content+'</div><div class="h5-nav">'+h5nav.map(n=>'<button class="'+(state.page===n.id?'active':'')+'" data-nav="'+n.id+'">'+ic(n.i)+'<span>'+n.l+'</span></button>').join('')+'</div></div></div>';
+  }else{
+    mainHtml='<main class="main"><div class="crumb">'+esc(role.name)+(state.level?' / '+esc(state.level):'')+' / '+esc(meta.group)+' / <b>'+esc(meta.label)+'</b></div><div class="page-head"><div><div class="page-title">'+esc(meta.label)+'</div><div class="page-sub">'+(PAGES[state.page+'_sub']||'')+'</div></div><div class="page-head-actions"><button class="btn sm" data-goto="overview-baseline">已确认基线</button><button class="btn sec sm" data-action="flow">全流程演示</button><button class="btn ghost sm" data-action="questions">需求待确认清单</button></div></div>'+content+'<div class="footer-note">交互原型 · 全部为示例数据 · 不包含财务收支/收费/支付功能 · 用于各业务部门需求澄清</div></main>';
+  }
+  document.getElementById('app').innerHTML=
+   '<header class="topbar"><div class="topbar-row1"><div class="brand"><div class="brand-mark">襄</div><div><div class="brand-t">襄阳市伴侣动物全周期管理服务平台</div><div class="brand-s">一张网 · 统一主数据 · 三业务协同 · 分库监管 · 台账公示</div></div></div><div class="top-actions"><span class="demo-flag">交互原型 / 5 项口径已锁定</span><button class="btn sm" data-goto="overview-baseline">已确认基线</button><button class="btn sec sm" data-action="flow">▶ 贯通演示</button><button class="btn sec sm" data-action="questions">待确认清单</button></div></div><div class="rolebar"><span class="rolebar-label">切换业务端</span>'+ROLES.map(r=>'<button class="role-pill '+(state.role===r.id?'active':'')+'" data-role="'+r.id+'"><span class="ri">'+ic(r.icon)+'</span>'+esc(r.short)+'</button>').join('')+'</div></header><div class="app">'+sidebar+mainHtml+'</div>';
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2600)}
+function openModal(title,html,narrow){document.getElementById('modal').className='modal'+(narrow?' narrow':'');document.getElementById('modal').innerHTML='<div class="modal-head"><h3>'+esc(title)+'</h3><button class="x" data-close="1">×</button></div><div class="modal-body">'+html+'</div><div class="modal-foot"><button class="btn sec" data-close="1">关闭</button></div>';document.getElementById('overlay').classList.add('open')}
+function closeModal(){document.getElementById('overlay').classList.remove('open')}
+document.addEventListener('click',function(e){
+  const t=e.target.closest('[data-nav],[data-role],[data-goto],[data-level],[data-action],[data-close],[data-toast],[data-detail],[data-tab]');
+  if(!t)return;
+  if(t.hasAttribute('data-close')){closeModal();return}
+  if(t.hasAttribute('data-toast')){showToast(t.getAttribute('data-toast'));return}
+  if(t.hasAttribute('data-nav')){goto(null,t.getAttribute('data-nav'));return}
+  if(t.hasAttribute('data-role')){goto(t.getAttribute('data-role'));return}
+  if(t.hasAttribute('data-goto')){goto(null,t.getAttribute('data-goto'));return}
+  if(t.hasAttribute('data-level')){state.level=t.getAttribute('data-level');render();showToast('已切换至：'+state.level+'（数据权限范围随层级变化）');return}
+  if(t.hasAttribute('data-tab')){
+    const g=t.closest('.panel');const name=t.getAttribute('data-tab');
+    g.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===t));
+    g.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('active',p.getAttribute('data-pane')===name));return;
+  }
+  if(t.hasAttribute('data-detail')){
+    const title=t.getAttribute('data-detail');
+    openModal(title,'<div class="kv">'+[['单据编号','XY-DEMO-20261224-001'],['业务类型','示例业务单据'],['涉及动物','示例动物编号 TNR-2612-018'],['所属区划','示例区 / 示例街道'],['经办机构','示例单位'],['经办人','示例姓名（脱敏）'],['当前状态','待审核'],['留痕信息','照片 / 定位 / 电子签名 / 操作日志已留存']].map(k=>'<div class="kv-item"><div class="k">'+k[0]+'</div><div class="v">'+k[1]+'</div></div>').join('')+'</div><div style="margin-top:14px">'+note('原型示意：正式系统将展示完整单据、附件照片、签名图、关联流转链条与审计日志。')+'</div>',true);return;
+  }
+  if(t.getAttribute('data-action')==='flow'){
+    openModal('三业务全流程贯通演示 · 10 步',
+      '<div class="note" style="margin-bottom:12px">点击任一步骤可直接跳转到对应业务端页面，用于向各部门演示「同一只动物、同一枚芯片、一套台账」如何贯穿 TNR / 收容 / 办证。</div>'+
+      DEMO.map((d,i)=>'<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border)"><span class="badge brand" style="min-width:26px;text-align:center">'+(i+1)+'</span><div style="flex:1"><b>'+d[0]+'</b><div class="h5-mini">'+d[2]+'</div></div><button class="btn sec sm" data-goto="'+d[1]+'" data-close="1">进入页面</button></div>').join(''));return;
+  }
+  if(t.getAttribute('data-action')==='questions'){
+    const confirmed=[
+      '【已确认·边界】全程无收支、无收费支付开票，仅保留业务量与成本消耗台账',
+      '【已确认·农业】收容所全市唯一；免疫点与TNR合作医院市级审核批复创建、区级日常巡查；免疫点免疫同时发放电子免疫证',
+      '【已确认·公安】派出所核查→分局发证刚性两级；宠主地址选择街道，街道与派出所一一对应；禁养目录与积分规则市级维护',
+      '【已确认·医院】三库分账禁混扣；麻醉剂无需双人双签；取消纸质免疫证拍照上传',
+      '【已确认·公示】年度公示，全量导出 Excel'
+    ];
+    const pending=[
+      '【公安】禁养犬目录具体名单、积分扣分标准、强制收容与重考时限的法规依据',
+      '【收容】区县城管/公安/农业送交收容中心是否按送交单位单独统计与回执',
+      '【TNR】捕捉点是否沿用现有系统「无物业独立账号、物业信息内嵌捕捉登记」定稿',
+      '【医院】宠主线上申报与医院建档互认规则、电子免疫证照格式',
+      '【公众】芯片扫码对公众开放字段与个人信息脱敏范围（含年度导出）',
+      '【集成】警务通、犬牌二维码、无害化处理中心是否需要接口对接',
+      '【运维】政务云部署、等保要求、电子签名合规、微信小程序主体归属'
+    ];
+    openModal('需求澄清清单 · 5 项已确认 / 7 项待确认',
+      '<div class="note ok" style="margin-bottom:10px"><b>已确认 5 项（2026-12-24 锁定，已同步至原型全部页面）</b></div>'+
+      '<ul class="checklist">'+confirmed.map(q=>'<li><span class="badge ok">已确认</span><span>'+q+'</span></li>').join('')+'</ul>'+
+      '<div class="note" style="margin:14px 0 10px"><b>剩余 7 项待确认（评审会逐项勾选）</b></div>'+
+      '<ul class="checklist">'+pending.map(q=>'<li><input type="checkbox"><span>'+q+'</span></li>').join('')+'</ul>'+
+      '<div style="margin-top:12px"><button class="btn sec sm" data-goto="overview-baseline" data-close="1">查看已确认基线对照页 →</button></div>');return;
+  }
+});
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal()});
+render();
+</script>
+</body>
+</html>
